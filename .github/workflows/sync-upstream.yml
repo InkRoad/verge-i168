@@ -1,0 +1,41 @@
+name: Sync official main to upstream
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: sync-official-main
+
+jobs:
+  sync:
+    if: github.repository == 'InkRoad/verge-i168' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Fast-forward upstream without checking out official code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git init --bare mirror.git
+          cd mirror.git
+          git remote add official https://github.com/clash-verge-rev/clash-verge-rev.git
+          git remote add origin "https://github.com/$GITHUB_REPOSITORY.git"
+          current=$(git ls-remote --exit-code origin refs/heads/upstream | cut -f1)
+          latest=$(git ls-remote --exit-code official refs/heads/main | cut -f1)
+          if [[ "$current" == "$latest" ]]; then
+            echo "Already up to date at $current"
+            exit 0
+          fi
+          git fetch --no-tags official refs/heads/main
+          latest=$(git rev-parse FETCH_HEAD)
+          if ! git merge-base --is-ancestor "$current" "$latest"; then
+            echo "::error::Official main and upstream diverged. Review before syncing."
+            exit 1
+          fi
+          git -c credential.helper='!gh auth git-credential' push origin "$latest:refs/heads/upstream"
