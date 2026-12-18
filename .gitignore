@@ -17,3 +17,11 @@ target
 .vfox
 .claude
 .zed
+
+# Verge I-168: never commit personal proxy data or signing keys
+/profiles/
+/private/
+*.subscription.*
+*.key
+.env
+.env.*

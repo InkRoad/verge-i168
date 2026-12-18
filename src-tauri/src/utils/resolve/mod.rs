@@ -153,9 +153,17 @@ async fn init_auto_backup() {
     auto_backup::init().await;
 }
 
+/// Verge I-168 replaces the official install in place; the official updater must not run.
+const APP_UPDATES_ENABLED: bool = false;
+
 fn init_silent_updater() {
     use crate::core::SilentUpdater;
     use crate::core::handle::Handle;
+
+    if !APP_UPDATES_ENABLED {
+        logging!(info, Type::Setup, "Silent updater disabled in Verge I-168");
+        return;
+    }
 
     logging!(debug, Type::Setup, "Initializing silent updater...");
 

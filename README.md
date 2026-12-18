@@ -1,3 +1,14 @@
+> [!IMPORTANT]
+> **Verge I-168** 是 [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) 的**非官方修改版**，与官方项目无关，问题请勿反馈给官方。
+> Verge I-168 is an **unofficial modified version** of Clash Verge Rev and is not affiliated with the upstream project.
+>
+> - 基线 / Base: clash-verge-rev `v2.6.0`；修改始于 / Modified since 2026-12-17
+> - 安装会**原地替换**已安装的官方 Clash Verge（沿用相同的程序名、数据目录与系统服务），请先退出官方版并备份配置。
+>   Installing **replaces** an existing official Clash Verge in place (same product name, data directory and service).
+> - 应用内更新已禁用，避免被官方版本覆盖 / In-app updates are disabled so the official updater cannot overwrite the mod.
+> - 主要改动见 `git log v2.6.0..main` / See `git log v2.6.0..main` for all changes.
+> - 许可证与上游相同：GPL-3.0 / Licensed under GPL-3.0, same as upstream.
+
 <h1 align="center">
   <img src="./src-tauri/icons/icon.png" alt="Clash" width="128" />
   <br>

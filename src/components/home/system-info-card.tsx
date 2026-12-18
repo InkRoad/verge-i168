@@ -23,6 +23,7 @@ import { useVerge } from '@/hooks/use-verge'
 import { getSystemInfo } from '@/services/cmds'
 import { showNotice } from '@/services/notice-service'
 import { useQuery } from '@/services/query-client'
+import { APP_UPDATES_DISABLED } from '@/services/update'
 import { version as appVersion } from '@root/package.json'
 
 import { EnhancedCard } from './enhanced-card'
@@ -60,7 +61,7 @@ export const SystemInfoCard = () => {
   )
 
   useEffect(() => {
-    if (!verge?.auto_check_update) return
+    if (APP_UPDATES_DISABLED || !verge?.auto_check_update) return
     if (readLastCheckTime() !== null) return
 
     updateLastCheckTime()

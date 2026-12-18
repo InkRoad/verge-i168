@@ -193,7 +193,9 @@ const SettingVergeAdvanced = ({ onError: _ }: Props) => {
           />
         }
       >
-        <Typography sx={{ py: '7px', pr: 1 }}>v{version}</Typography>
+        <Typography sx={{ py: '7px', pr: 1 }}>
+          Verge I-168 · v{version}
+        </Typography>
       </SettingItem>
     </SettingList>
   )
