@@ -1,4 +1,9 @@
-import { ClearRounded, EditRounded, ImageOutlined } from '@mui/icons-material'
+import {
+  ClearRounded,
+  EditRounded,
+  ImageOutlined,
+  RestoreRounded,
+} from '@mui/icons-material'
 import {
   Button,
   IconButton,
@@ -19,6 +24,10 @@ import { useTranslation } from 'react-i18next'
 import { BaseDialog, DialogRef } from '@/components/base'
 import { EditorViewer } from '@/components/profile/editor-viewer'
 import { useVerge } from '@/hooks/use-verge'
+import {
+  bundledBackground,
+  usesBundledBackground,
+} from '@/pages/_layout/hooks/theme-background'
 import {
   DEFAULT_BACKGROUND_DIM,
   DEFAULT_SURFACE_OPACITY,
@@ -139,7 +148,10 @@ export function ThemeViewer(props: { ref?: React.Ref<DialogRef> }) {
     }
   })
 
-  const backgroundName = theme.background_image?.split(/[\\/]/).pop()
+  const isDefault = usesBundledBackground(theme.background_image)
+  const backgroundName = isDefault
+    ? t('settings.components.verge.theme.fields.bundledImage')
+    : theme.background_image?.split(/[\\/]/).pop()
 
   const renderSlider = (
     labelKey: string,
@@ -217,13 +229,19 @@ export function ThemeViewer(props: { ref?: React.Ref<DialogRef> }) {
         </Item>
         <Item data-setting-target="settings.components.verge.theme.fields.backgroundImage">
           <ListItemText
-            primary={t('settings.components.verge.theme.fields.backgroundImage')}
+            primary={t(
+              'settings.components.verge.theme.fields.backgroundImage',
+            )}
             secondary={
               backgroundName ? (
                 <Typography
                   component="span"
                   variant="caption"
-                  title={theme.background_image ?? undefined}
+                  title={
+                    isDefault
+                      ? backgroundName
+                      : (theme.background_image ?? undefined)
+                  }
                   noWrap
                   sx={{ display: 'block', maxWidth: 150 }}
                 >
@@ -232,14 +250,28 @@ export function ThemeViewer(props: { ref?: React.Ref<DialogRef> }) {
               ) : undefined
             }
           />
-          {backgroundName && (
+          {bundledBackground && !isDefault && (
             <IconButton
               size="small"
-              aria-label={t('settings.components.verge.theme.actions.clearImage')}
-              title={t('settings.components.verge.theme.actions.clearImage')}
+              aria-label={t(
+                'settings.components.verge.theme.actions.restoreImage',
+              )}
+              title={t('settings.components.verge.theme.actions.restoreImage')}
               onClick={() =>
                 setTheme((t) => ({ ...t, background_image: null }))
               }
+            >
+              <RestoreRounded fontSize="small" />
+            </IconButton>
+          )}
+          {backgroundName && (
+            <IconButton
+              size="small"
+              aria-label={t(
+                'settings.components.verge.theme.actions.clearImage',
+              )}
+              title={t('settings.components.verge.theme.actions.clearImage')}
+              onClick={() => setTheme((t) => ({ ...t, background_image: '' }))}
             >
               <ClearRounded fontSize="small" />
             </IconButton>

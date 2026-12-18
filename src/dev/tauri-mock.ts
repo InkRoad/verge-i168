@@ -200,9 +200,7 @@ function installBrowserMock() {
       auto_check_update: true,
       proxy_layout_column: 6,
       app_log_level: 'warn',
-      theme_setting: PREVIEW_BACKGROUND
-        ? { background_image: PREVIEW_BACKGROUND }
-        : null,
+      theme_setting: null,
     } as Args,
   }
 
@@ -301,6 +299,7 @@ function installBrowserMock() {
   }
 
   let snapshotSource: string | null = null
+  let maximized = false
   const handlers: Record<string, (args: Args) => unknown> = {
     get_verge_config: () => state.verge,
     patch_verge_config: ({ payload }) => {
@@ -347,6 +346,27 @@ function installBrowserMock() {
     }),
     get_auto_proxy: () => ({ enable: false, url: '' }),
     get_network_interfaces: () => ['Wi-Fi', 'Ethernet'],
+    get_outbound_adapters: () => ({
+      inherited_proxy: 'WLAN',
+      adapters: [
+        {
+          id: 'wifi',
+          name: 'WLAN',
+          description: 'Intel Wi-Fi 6 AX201',
+          connected: true,
+          wireless: true,
+          mbps: 433,
+        },
+        {
+          id: 'lan',
+          name: '以太网',
+          description: 'Realtek PCIe GbE',
+          connected: true,
+          wireless: false,
+          mbps: 100,
+        },
+      ],
+    }),
     get_system_hostname: () => 'preview',
     get_proxy_view: proxyView,
     get_profiles: () => profiles,
@@ -396,6 +416,14 @@ function installBrowserMock() {
     'plugin:app|version': () => '1.0.0',
     'plugin:app|name': () => 'Verge I-168',
     'plugin:window|is_visible': () => true,
+    'plugin:window|is_decorated': () => false,
+    'plugin:window|is_maximized': () => maximized,
+    'plugin:window|maximize': () => {
+      maximized = true
+    },
+    'plugin:window|unmaximize': () => {
+      maximized = false
+    },
     'plugin:mihomo|get_version': () => ({ meta: true, version: 'v1.19.35' }),
     'plugin:mihomo|get_proxies': proxies,
     'plugin:mihomo|get_connections': () => connections(0),

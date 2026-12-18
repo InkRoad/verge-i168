@@ -161,6 +161,15 @@ pub(super) async fn apply(config_write: &MutexGuard<'_, ()>, patch: Patch<'_>, e
         };
     }
     transaction.commit();
+    if (verge_patch.proxy_interface.is_some() || verge_patch.direct_interface.is_some())
+        && let Err(err) = crate::core::handle::Handle::mihomo().close_all_connections().await
+    {
+        clash_verge_logging::logging!(
+            warn,
+            Type::Core,
+            "Failed to close connections after interface change: {err}"
+        );
+    }
     match patch {
         Patch::Verge { patch, .. } => {
             if patch.auto_check_update == Some(false) {

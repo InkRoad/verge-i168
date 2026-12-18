@@ -29,6 +29,18 @@
     "title": "Home"
   },
   "components": {
+    "outbound": {
+      "title": "Network Interfaces",
+      "proxy": "Proxy",
+      "direct": "Direct",
+      "auto": "Automatic",
+      "system": "System routing",
+      "up": "Connected",
+      "down": "Unavailable",
+      "refresh": "Refresh adapters",
+      "hint": "Switching interfaces closes existing connections. Apps will need to reconnect.",
+      "error": "Cannot read adapters"
+    },
     "proxyTun": {
       "status": {
         "systemProxyEnabled": "System Proxy Enabled",

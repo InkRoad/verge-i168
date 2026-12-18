@@ -146,6 +146,18 @@ export interface TranslationResources {
           }
           title: string
         }
+        outbound: {
+          auto: string
+          direct: string
+          down: string
+          error: string
+          hint: string
+          proxy: string
+          refresh: string
+          system: string
+          title: string
+          up: string
+        }
         proxyTraffic: {
           calendar: string
           month: string
@@ -824,6 +836,7 @@ export interface TranslationResources {
               preferSystemTitlebar: string
               proxyGroupIcon: string
               proxyGroupsDisplayMode: string
+              sessionTitlebar: string
               showOutboundModesInline: string
               systemProxyTrayIcon: string
               toastPosition: string
@@ -860,6 +873,7 @@ export interface TranslationResources {
               chooseImage: string
               clearImage: string
               editCss: string
+              restoreImage: string
             }
             dialogs: {
               editCssTitle: string
@@ -867,6 +881,7 @@ export interface TranslationResources {
             fields: {
               backgroundDim: string
               backgroundImage: string
+              bundledImage: string
               cssInjection: string
               errorColor: string
               fontFamily: string
@@ -1624,6 +1639,7 @@ export interface TranslationResources {
       window: {
         maximize: string
         minimize: string
+        restore: string
       }
     }
     tests: {

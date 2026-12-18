@@ -1,6 +1,13 @@
-import { Close, CropSquare, FilterNone, Minimize } from '@mui/icons-material'
+import {
+  Close,
+  CropSquare,
+  FilterNone,
+  Minimize,
+  Remove,
+} from '@mui/icons-material'
 import { Box, IconButton } from '@mui/material'
 import { type PointerEvent, useCallback } from 'react'
+import { useTranslation } from 'react-i18next'
 
 import { useWindowControls } from '@/hooks/use-window'
 import getSystem from '@/utils/get-system'
@@ -61,6 +68,7 @@ export const WindowResizeHandles = () => {
 }
 
 export const WindowControls = () => {
+  const { t } = useTranslation()
   const { maximized, minimize, close, toggleMaximize } = useWindowControls()
 
   // 通过前端对 tauri 窗口进行翻转全屏时会短暂地与系统图标重叠渲染。
@@ -70,7 +78,7 @@ export const WindowControls = () => {
     <Box
       sx={{
         display: 'flex',
-        gap: 1,
+        gap: OS === 'windows' ? 0 : 1,
         alignItems: 'center',
         '> button': {
           cursor: 'default',
@@ -103,12 +111,18 @@ export const WindowControls = () => {
       {OS === 'windows' && (
         <>
           {/* Windows 风格：最小化 → 最大化 → 关闭 */}
-          <IconButton size="small" sx={{ fontSize: 16 }} onClick={minimize}>
-            <Minimize fontSize="inherit" color="inherit" />
+          <IconButton
+            size="small"
+            title={t('shared.window.minimize')}
+            onClick={minimize}
+          >
+            <Remove />
           </IconButton>
           <IconButton
             size="small"
-            sx={{ fontSize: 16 }}
+            title={t(
+              maximized ? 'shared.window.restore' : 'shared.window.maximize',
+            )}
             onClick={toggleMaximize}
           >
             {maximized ? (
@@ -119,7 +133,7 @@ export const WindowControls = () => {
           </IconButton>
           <IconButton
             size="small"
-            sx={{ fontSize: 16, ':hover': { bgcolor: 'red', color: 'white' } }}
+            title={t('shared.actions.close')}
             onClick={close}
           >
             <Close fontSize="inherit" color="inherit" />

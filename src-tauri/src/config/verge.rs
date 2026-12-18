@@ -10,6 +10,12 @@ use log::LevelFilter;
 use serde::{Deserialize, Serialize};
 use tristr::alias::String;
 
+#[derive(Debug, Clone, Deserialize, Serialize, specta::Type)]
+pub struct OutboundInterface {
+    pub name: std::string::String,
+    pub id: std::string::String,
+}
+
 /// ### `verge.yaml` schema
 #[derive(Default, Debug, Clone, Deserialize, Serialize, specta::Type)]
 #[serde(default)]
@@ -66,6 +72,10 @@ pub struct IVerge {
     pub tun_tray_icon: Option<bool>,
 
     pub enable_tun_mode: Option<bool>,
+
+    // Absent preserves the profile. An empty selection explicitly requests automatic routing.
+    pub proxy_interface: Option<OutboundInterface>,
+    pub direct_interface: Option<OutboundInterface>,
 
     pub enable_auto_launch: Option<bool>,
 
@@ -432,6 +442,8 @@ impl IVerge {
         patch_opt_field!(self, patch, tun_tray_icon);
 
         patch_opt_field!(self, patch, enable_tun_mode);
+        patch_opt_field!(self, patch, proxy_interface);
+        patch_opt_field!(self, patch, direct_interface);
         patch_opt_field!(self, patch, enable_auto_launch);
         patch_opt_field!(self, patch, enable_silent_start);
         patch_opt_field!(self, patch, enable_hover_jump_navigator);

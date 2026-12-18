@@ -221,12 +221,14 @@
           "fontFamily": "Font Family",
           "cssInjection": "CSS Injection",
           "backgroundImage": "Background image",
+          "bundledImage": "Built-in background",
           "backgroundDim": "Background dimming",
           "surfaceOpacity": "Card opacity"
         },
         "actions": {
           "editCss": "Edit CSS",
           "chooseImage": "Choose image",
+          "restoreImage": "Restore default background",
           "clearImage": "Remove background image"
         },
         "dialogs": {
@@ -237,6 +239,7 @@
         "title": "Layout Setting",
         "fields": {
           "preferSystemTitlebar": "Prefer System Titlebar",
+          "sessionTitlebar": "Show system title bar for this window",
           "trafficGraph": "Traffic Graph",
           "memoryUsage": "Core Usage",
           "proxyGroupIcon": "Proxy Group Icon",

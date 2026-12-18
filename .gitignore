@@ -21,6 +21,7 @@ target
 # Verge I-168: never commit personal proxy data or signing keys
 /profiles/
 /private/
+/src/assets/image/bg-festival.jpg
 *.subscription.*
 *.key
 .env

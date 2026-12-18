@@ -133,6 +133,8 @@ export const commands = {
     __TAURI_INVOKE<NetworkInterfaceView_Serialize[]>(
       'get_network_interfaces_info',
     ),
+  getOutboundAdapters: () =>
+    __TAURI_INVOKE<AdapterList_Serialize>('get_outbound_adapters'),
   getProfiles: () => __TAURI_INVOKE<IProfiles_Serialize>('get_profiles'),
   enhanceProfiles: () => __TAURI_INVOKE<ValidationOutcome>('enhance_profiles'),
   patchProfilesConfig: (profiles: ProfileSelection_Deserialize) =>
@@ -197,6 +199,27 @@ export const commands = {
 }
 
 /* Types */
+export type Adapter = {
+  id: string
+  name: string
+  description: string
+  connected: boolean
+  mbps: number
+  wireless: boolean
+}
+
+export type AdapterList = AdapterList_Serialize | AdapterList_Deserialize
+
+export type AdapterList_Deserialize = {
+  adapters: Adapter[]
+  inherited_proxy?: string | null
+}
+
+export type AdapterList_Serialize = {
+  adapters: Adapter[]
+  inherited_proxy: string | null
+}
+
 export type AutoProxy = {
   enable: boolean
   url: string
@@ -435,6 +458,8 @@ export type IVerge_Deserialize = {
   sysproxy_tray_icon?: boolean | null
   tun_tray_icon?: boolean | null
   enable_tun_mode?: boolean | null
+  proxy_interface?: OutboundInterface | null
+  direct_interface?: OutboundInterface | null
   enable_auto_launch?: boolean | null
   enable_silent_start?: boolean | null
   enable_system_proxy?: boolean | null
@@ -526,6 +551,8 @@ export type IVerge_Serialize = {
   sysproxy_tray_icon: boolean | null
   tun_tray_icon: boolean | null
   enable_tun_mode: boolean | null
+  proxy_interface: OutboundInterface | null
+  direct_interface: OutboundInterface | null
   enable_auto_launch: boolean | null
   enable_silent_start: boolean | null
   enable_system_proxy: boolean | null
@@ -684,6 +711,11 @@ export type NoticeStatus =
   | 'config_core::change_error'
   | 'mixed_port::fallback'
   | 'mixed_port::fallback_error'
+
+export type OutboundInterface = {
+  name: string
+  id: string
+}
 
 export type PendingAction =
   | 'install'

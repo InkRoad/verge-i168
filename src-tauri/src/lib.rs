@@ -120,9 +120,13 @@ mod app_init {
     /// Setup window state management
     pub fn setup_window_state(app: &tauri::App) -> Result<(), Box<dyn std::error::Error>> {
         logging!(debug, Type::Setup, "初始化窗口状态管理...");
+        let flags = tauri_plugin_window_state::StateFlags::default();
+        // Older Windows installations saved the native title bar as enabled.
+        #[cfg(windows)]
+        let flags = flags - tauri_plugin_window_state::StateFlags::DECORATIONS;
         let window_state_plugin = tauri_plugin_window_state::Builder::new()
             .with_filename(files::WINDOW_STATE)
-            .with_state_flags(tauri_plugin_window_state::StateFlags::default())
+            .with_state_flags(flags)
             .build();
         app.handle().plugin(window_state_plugin)?;
         Ok(())

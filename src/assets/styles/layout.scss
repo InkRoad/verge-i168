@@ -229,6 +229,42 @@
   }
 }
 
+.windows.layout .layout-content__left .the-logo.with-controls {
+  margin-left: 0;
+  padding-inline: 5px 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+
+  .brand {
+    flex: 0 0 117px;
+  }
+
+  button {
+    width: 24px;
+    height: 26px;
+    padding: 4px;
+    color: inherit;
+
+    &:hover {
+      background-color: var(--divider-color);
+    }
+
+    &:last-child:hover {
+      background-color: #d93649;
+      color: white;
+    }
+  }
+}
+
+.windows.layout.layout--nav-collapsed .the-logo.with-controls {
+  gap: 0;
+
+  .brand {
+    display: none;
+  }
+}
+
 .macos {
   &.layout {
     .the_titlebar {

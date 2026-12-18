@@ -139,7 +139,9 @@ export const LayoutViewer = forwardRef<DialogRef>((_, ref) => {
         <Item data-setting-target="settings.components.verge.layout.fields.preferSystemTitlebar">
           <ListItemText
             primary={t(
-              'settings.components.verge.layout.fields.preferSystemTitlebar',
+              OS === 'windows'
+                ? 'settings.components.verge.layout.fields.sessionTitlebar'
+                : 'settings.components.verge.layout.fields.preferSystemTitlebar',
             )}
           />
           <GuardState

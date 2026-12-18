@@ -75,6 +75,7 @@ export const WindowProvider: React.FC<{ children: React.ReactNode }> = ({
 
   useEffect(() => {
     refreshDecorated()
+    void currentWindow.isMaximized().then(setMaximized)
     currentWindow.setMinimizable?.(true)
   }, [currentWindow, refreshDecorated])
 

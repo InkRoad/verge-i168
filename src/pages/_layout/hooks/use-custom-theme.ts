@@ -1,5 +1,4 @@
 import { alpha, createTheme, Theme as MuiTheme, Shadows } from '@mui/material'
-import { convertFileSrc } from '@tauri-apps/api/core'
 import {
   getCurrentWebviewWindow,
   WebviewWindow,
@@ -11,6 +10,8 @@ import { useVerge } from '@/hooks/use-verge'
 import { defaultDarkTheme, defaultTheme } from '@/pages/_theme'
 import { useSetThemeMode, useThemeMode } from '@/services/states'
 import getSystem from '@/utils/get-system'
+
+import { backgroundUrl } from './theme-background'
 
 const CSS_INJECTION_SCOPE_ROOT = '[data-css-injection-root]'
 const CSS_INJECTION_SCOPE_LIMIT =
@@ -67,10 +68,6 @@ ${css}
 export const DEFAULT_BACKGROUND_DIM = 0.2
 export const DEFAULT_SURFACE_OPACITY = 0.62
 
-// The browser preview has no asset protocol, so it is given a web URL instead of a path.
-const toImageUrl = (source: string) =>
-  /^(https?|data):/i.test(source) ? source : convertFileSrc(source)
-
 const clampUnit = (value: number) => Math.min(1, Math.max(0, value))
 
 /**
@@ -82,8 +79,7 @@ export const useCustomTheme = () => {
   const { theme_mode, theme_setting } = verge ?? {}
   const mode = useThemeMode()
   const setMode = useSetThemeMode()
-  const backgroundSource = theme_setting?.background_image
-  const userBackgroundImage = backgroundSource ? toImageUrl(backgroundSource) : ''
+  const userBackgroundImage = backgroundUrl(theme_setting?.background_image)
   const hasUserBackground = !!userBackgroundImage
 
   useEffect(() => {

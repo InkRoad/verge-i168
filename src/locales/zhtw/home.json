@@ -29,6 +29,18 @@
     "title": "首頁"
   },
   "components": {
+    "outbound": {
+      "title": "網路出口",
+      "proxy": "代理出口",
+      "direct": "直連出口",
+      "auto": "自動選擇",
+      "system": "依系統路由",
+      "up": "已連線",
+      "down": "無法使用",
+      "refresh": "重新整理網卡",
+      "hint": "切換出口會中斷現有連線，應用程式需重新連線。",
+      "error": "無法讀取網卡"
+    },
     "proxyTun": {
       "status": {
         "systemProxyEnabled": "系統代理已啟用，您的應用程式將透過代理存取網路",

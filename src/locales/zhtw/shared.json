@@ -68,6 +68,7 @@
   },
   "window": {
     "maximize": "最大化",
+    "restore": "還原",
     "minimize": "最小化"
   },
   "editorModes": {

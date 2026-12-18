@@ -93,7 +93,7 @@ const Layout = () => {
 
   const customTitlebar = useMemo(
     () =>
-      decorated === false ? (
+      decorated === false && OS !== 'windows' ? (
         <div className="the_titlebar">
           <div
             className="the_titlebar-drag-region"
@@ -188,7 +188,11 @@ const Layout = () => {
         {customTitlebar}
 
         <div className="layout-content">
-          <LayoutSidebar isDark={isDark} isCollapsed={navCollapsed} />
+          <LayoutSidebar
+            isDark={isDark}
+            isCollapsed={navCollapsed}
+            showWindowControls={OS === 'windows' && !decorated}
+          />
 
           <div className="layout-content__right">
             <div className="the-bar"></div>

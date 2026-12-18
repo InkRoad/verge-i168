@@ -1,4 +1,5 @@
 mod chain;
+pub(crate) mod outbound;
 
 use self::chain::load_chain_item;
 use crate::config::dns::{DnsOverrideState, dns_override_source};
@@ -259,7 +260,7 @@ pub async fn render_runtime_config(
     );
     let dns_config = read_dns_settings(dns_override.enabled).await;
     let RenderedConfig {
-        config,
+        mut config,
         exists_keys,
         logs,
         discarded_keys,
@@ -271,6 +272,7 @@ pub async fn render_runtime_config(
     )
     .await;
     notify_discarded_keys(discarded_keys);
+    outbound::apply(&mut config, &Config::verge().await.latest_arc())?;
 
     Ok((config, exists_keys, logs, dns_override))
 }

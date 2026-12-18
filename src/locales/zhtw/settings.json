@@ -221,12 +221,14 @@
           "fontFamily": "字型系列",
           "cssInjection": "CSS 注入",
           "backgroundImage": "背景圖片",
+          "bundledImage": "內建背景",
           "backgroundDim": "背景壓暗",
           "surfaceOpacity": "卡片不透明度"
         },
         "actions": {
           "editCss": "編輯 CSS",
           "chooseImage": "選擇圖片",
+          "restoreImage": "還原預設背景",
           "clearImage": "移除背景圖片"
         },
         "dialogs": {
@@ -237,6 +239,7 @@
         "title": "介面設定",
         "fields": {
           "preferSystemTitlebar": "優先使用系統標題欄",
+          "sessionTitlebar": "目前視窗顯示系統標題欄（重新啟動後關閉）",
           "trafficGraph": "流量圖表",
           "memoryUsage": "內核佔用",
           "proxyGroupIcon": "代理組圖示",

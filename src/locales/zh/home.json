@@ -29,6 +29,18 @@
     "title": "首页"
   },
   "components": {
+    "outbound": {
+      "title": "网络出口",
+      "proxy": "代理出口",
+      "direct": "直连出口",
+      "auto": "自动选择",
+      "system": "跟随系统路由",
+      "up": "已连接",
+      "down": "不可用",
+      "refresh": "刷新网卡",
+      "hint": "切换出口会断开现有连接，应用需重新连接。",
+      "error": "无法读取网卡"
+    },
     "proxyTun": {
       "status": {
         "systemProxyEnabled": "系统代理已启用，您的应用将通过代理访问网络",

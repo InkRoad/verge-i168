@@ -68,6 +68,12 @@ pub fn get_network_interfaces() -> Vec<String> {
 
 #[tauri::command]
 #[specta::specta]
+pub async fn get_outbound_adapters() -> CmdResult<crate::core::network_adapters::AdapterList> {
+    crate::core::network_adapters::list().await.stringify_err()
+}
+
+#[tauri::command]
+#[specta::specta]
 pub fn get_network_interfaces_info() -> CmdResult<Vec<crate::ipc::NetworkInterfaceView>> {
     use network_interface::{NetworkInterface, NetworkInterfaceConfig as _};
 

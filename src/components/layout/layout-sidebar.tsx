@@ -13,18 +13,20 @@ import { SortableItem } from '../base'
 import { LayoutItem } from './layout-item'
 import { LayoutTraffic } from './layout-traffic'
 import { UpdateButton } from './update-button'
+import { WindowControls } from './window-controller'
 
 type MenuContextPosition = { top: number; left: number }
 
 interface LayoutSidebarProps {
   isDark: boolean
   isCollapsed: boolean
+  showWindowControls: boolean
 }
 
 const SENSORS = [PointerSensor, KeyboardSensor]
 
 export const LayoutSidebar = (props: LayoutSidebarProps) => {
-  const { isDark, isCollapsed } = props
+  const { isDark, isCollapsed, showWindowControls } = props
   const { t } = useTranslation()
   const { verge, mutateVerge, patchVerge } = useVerge()
   const [menuUnlocked, setMenuUnlocked] = useState(false)
@@ -119,8 +121,13 @@ export const LayoutSidebar = (props: LayoutSidebarProps) => {
   return (
     <div className="layout-content__left">
       {/* Logo */}
-      <div className="the-logo" data-tauri-drag-region="false">
+      <div
+        className={showWindowControls ? 'the-logo with-controls' : 'the-logo'}
+        data-tauri-drag-region="true"
+      >
+        {showWindowControls && <WindowControls />}
         <div
+          className="brand"
           data-tauri-drag-region="true"
           style={{
             height: '27px',

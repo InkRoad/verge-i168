@@ -398,6 +398,8 @@ export async function downloadIconCache(url: string, name: string) {
   return commands.downloadIconCache(url, name)
 }
 
+export const getOutboundAdapters = () => commands.getOutboundAdapters()
+
 export async function getNetworkInterfaces() {
   return commands.getNetworkInterfaces()
 }

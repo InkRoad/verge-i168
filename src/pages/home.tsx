@@ -31,6 +31,7 @@ import { CurrentProxyCard } from '@/components/home/current-proxy-card'
 import { EnhancedCard } from '@/components/home/enhanced-card'
 import { EnhancedTrafficStats } from '@/components/home/enhanced-traffic-stats'
 import { HomeProfileCard } from '@/components/home/home-profile-card'
+import { OutboundCard } from '@/components/home/outbound-card'
 import { ProxyTrafficCard } from '@/components/home/proxy-traffic-card'
 import { ProxyTunCard } from '@/components/home/proxy-tun-card'
 import { useProfiles } from '@/hooks/use-profiles'
@@ -79,6 +80,7 @@ interface HomeCardsSettings {
   network: boolean
   mode: boolean
   proxyTraffic: boolean
+  outbound: boolean
   traffic: boolean
   info: boolean
   clashinfo: boolean
@@ -95,6 +97,7 @@ const DEFAULT_HOME_CARDS: HomeCardsSettings = {
   network: true,
   mode: true,
   proxyTraffic: true,
+  outbound: true,
   traffic: true,
   clashinfo: true,
   systeminfo: true,
@@ -184,6 +187,15 @@ const HomeSettingsDialog = ({
               />
             }
             label={t('home.page.settings.cards.proxyTraffic')}
+          />
+          <FormControlLabel
+            control={
+              <Checkbox
+                checked={cards.outbound}
+                onChange={() => handleToggle('outbound')}
+              />
+            }
+            label={t('home.components.outbound.title')}
           />
           <FormControlLabel
             control={
@@ -292,9 +304,14 @@ const HomePage = () => {
       renderCard('proxy', <CurrentProxyCard />),
       renderCard('network', <NetworkSettingsCard />),
       renderCard('mode', <ClashModeEnhancedCard />),
-      renderCard('proxyTraffic', <ProxyTrafficCard />, 12),
+      renderCard(
+        'proxyTraffic',
+        <ProxyTrafficCard />,
+        homeCards.outbound ? 6 : 12,
+      ),
+      renderCard('outbound', <OutboundCard />, homeCards.proxyTraffic ? 6 : 12),
     ],
-    [current, mutateProfiles, renderCard],
+    [current, mutateProfiles, renderCard, homeCards],
   )
 
   const nonCriticalCards = useMemo(
