@@ -14,6 +14,7 @@ import { useTranslation } from 'react-i18next'
 import { BaseDialog, DialogRef, Switch, TooltipIcon } from '@/components/base'
 import { useVerge } from '@/hooks/use-verge'
 import { showNotice } from '@/services/notice-service'
+import { APP_UPDATES_DISABLED } from '@/services/update'
 
 import { useSettingDialog } from '../settings-search-context'
 
@@ -280,10 +281,16 @@ export const MiscViewer = forwardRef<DialogRef>((props, ref) => {
         >
           <ListItemText
             primary={t('settings.modals.misc.fields.autoCheckUpdate')}
+            secondary={
+              APP_UPDATES_DISABLED
+                ? 'Verge I-168: in-app updates are disabled (应用内更新已禁用)'
+                : undefined
+            }
           />
           <Switch
             edge="end"
-            checked={values.autoCheckUpdate}
+            disabled={APP_UPDATES_DISABLED}
+            checked={!APP_UPDATES_DISABLED && values.autoCheckUpdate}
             onChange={(_, c) =>
               setValues((v) => ({ ...v, autoCheckUpdate: c }))
             }

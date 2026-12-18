@@ -6,8 +6,12 @@
 > - 安装会**原地替换**已安装的官方 Clash Verge（沿用相同的程序名、数据目录与系统服务），请先退出官方版并备份配置。
 >   Installing **replaces** an existing official Clash Verge in place (same product name, data directory and service).
 > - 应用内更新已禁用，避免被官方版本覆盖 / In-app updates are disabled so the official updater cannot overwrite the mod.
-> - 主要改动见 `git log v2.6.0..main` / See `git log v2.6.0..main` for all changes.
+> - 本项目暂未发布安装包，需自行从源码构建。分隔线以下为上游 README 原文，其中的下载链接均指向**官方版**，安装后会覆盖本修改版。
+>   No prebuilt installers are published yet; build from source. Everything below the rule is the upstream README, and its download links install the **official** app, which replaces this mod.
+> - 主要改动见 `git log a5f58a7f..main`（`a5f58a7f` 即上游 v2.6.0）/ See `git log a5f58a7f..main` (upstream v2.6.0) for all changes.
 > - 许可证与上游相同：GPL-3.0 / Licensed under GPL-3.0, same as upstream.
+
+---
 
 <h1 align="center">
   <img src="./src-tauri/icons/icon.png" alt="Clash" width="128" />
