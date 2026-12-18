@@ -1,166 +1,129 @@
-> [!IMPORTANT]
-> **Verge I-168** 是 [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) 的**非官方修改版**，与官方项目无关，问题请勿反馈给官方。
-> Verge I-168 is an **unofficial modified version** of Clash Verge Rev and is not affiliated with the upstream project.
->
-> - 基线 / Base: clash-verge-rev `v2.6.0`；修改始于 / Modified since 2026-12-17
-> - 安装会**原地替换**已安装的官方 Clash Verge（沿用相同的程序名、数据目录与系统服务），请先退出官方版并备份配置。
->   Installing **replaces** an existing official Clash Verge in place (same product name, data directory and service).
-> - 应用内更新已禁用，避免被官方版本覆盖 / In-app updates are disabled so the official updater cannot overwrite the mod.
-> - 本项目暂未发布安装包，需自行从源码构建。分隔线以下为上游 README 原文，其中的下载链接均指向**官方版**，安装后会覆盖本修改版。
->   No prebuilt installers are published yet; build from source. Everything below the rule is the upstream README, and its download links install the **official** app, which replaces this mod.
-> - 主要改动见 `git log a5f58a7f..main`（`a5f58a7f` 即上游 v2.6.0）/ See `git log a5f58a7f..main` (upstream v2.6.0) for all changes.
-> - 许可证与上游相同：GPL-3.0 / Licensed under GPL-3.0, same as upstream.
-
----
-
 <h1 align="center">
-  <img src="./src-tauri/icons/icon.png" alt="Clash" width="128" />
+  <img src="./src-tauri/icons/icon.png" alt="Verge I-168" width="128" />
   <br>
-  Continuation of <a href="https://github.com/zzzgydi/clash-verge">Clash Verge</a>
-  <br>
+  Verge I-168
 </h1>
 
 <h3 align="center">
-A Clash Meta GUI based on <a href="https://github.com/tauri-apps/tauri">Tauri</a>.
+基于 <a href="https://github.com/clash-verge-rev/clash-verge-rev">Clash Verge Rev</a> v2.6.0 的个人修改版
 </h3>
 
 <p align="center">
-  Languages:
-  <a href="./docs/README_en.md">English</a> ·
-  <a href="./docs/README_es.md">Español</a> ·
-  <a href="./docs/README_fa.md">فارسی</a> ·
-  <a href="./docs/README_ja.md">日本語</a> ·
-  <a href="./docs/README_ko.md">한국어</a> ·
-  <a href="./docs/README_pt.md">Português</a> ·
-  <a href="./docs/README_ru.md">Русский</a> ·
-  <a href="./README.md">简体中文</a>
+An unofficial, personal modification of Clash Verge Rev v2.6.0 for Windows.
 </p>
 
-## Preview
+> [!IMPORTANT]
+> 这是**非官方**修改版，与 Clash Verge Rev 官方项目无关。使用中遇到的问题请不要反馈给官方。
+> 安装后会**原地替换**已装的官方 Clash Verge，详见[安装前须知](#安装前须知)。
 
-| Dark                             | Light                             |
-| -------------------------------- | --------------------------------- |
-| ![预览](./docs/preview_dark.png) | ![预览](./docs/preview_light.png) |
+## 修改内容
 
-## Install
+### 代理流量统计
 
-请到发布页面下载对应的安装包：[Release page](https://github.com/clash-verge-rev/clash-verge-rev/releases)<br>
-Go to the [Release page](https://github.com/clash-verge-rev/clash-verge-rev/releases) to download the corresponding installation package<br>
-Supports Windows (x64/x86), Linux (x64/arm64) and macOS 11+ (intel/apple).
-支持 Windows (x64/x86)、Linux (x64/arm64) 和 macOS 11+ (intel/apple)。
+首页新增「代理流量」卡片，显示**今日 / 本月 / 累计**三栏，每栏都有总量和上下行分项。
 
-#### 我应当怎样选择发行版
+- **只统计经过代理节点的流量**：
+  - 不计入 `DIRECT`、`REJECT` 等内置出口；
+  - 按出口的实际类型判断，所以自定义的直连别名也能识别；
+  - 不计入内核自身的连接；
+  - 链式代理（`dialer-proxy`）按一条连接计，不会重复计算。
+- **流量日历**：点卡片右上角的日历图标，每个日期下面显示当天的代理流量。点两个日期可以查看这段时间的合计，至少要选两天。日历只用来查询，不会修改任何数据。
+- **后台持续统计**：关闭窗口、进入轻量模式后照常计数。数据按天保存在应用数据目录下的 `proxy-traffic.json`，退出或重启时会先保存。统计文件损坏时，原文件会先备份，再从零开始记。
+- **清零**：卡片右上角可以清零，需要确认。
+- 统计值是**估算**：每秒采样一次，两次采样之间就结束的短连接可能漏计，**不能当作机场账单**。
 
-| 版本        | 特征                                     | 链接                                                                                   |
-| :---------- | :--------------------------------------- | :------------------------------------------------------------------------------------- |
-| Stable      | 正式版，高可靠性，适合日常使用。         | [Release](https://github.com/clash-verge-rev/clash-verge-rev/releases)                 |
-| Alpha(废弃) | 测试发布流程。                           | [Alpha](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/alpha)         |
-| AutoBuild   | 滚动更新版，适合测试反馈，可能存在缺陷。 | [AutoBuild](https://github.com/clash-verge-rev/clash-verge-rev/releases/tag/autobuild) |
+### 异常提醒
 
-#### 安装说明和常见问题，请到 [文档页](https://clash-verge-rev.github.io/) 查看
+下面这些情况，**不是你在软件里主动操作**引起的，就会弹出 Windows 通知；同时托盘图标会换成灰底，鼠标悬停时显示具体是哪一项出了问题。
 
-### TG 频道: [@clash_verge_rev](https://t.me/clash_verge_re)
+| 情况                                   | 发现时间      |
+| :------------------------------------- | :------------ |
+| 系统代理被关闭，或被其他软件改掉       | 约 6 秒       |
+| TUN 虚拟网卡消失、停用或没有分到地址   | 约 6 秒       |
+| 内核意外退出没能恢复，或与内核的连接丢失 | 立即          |
+| 内核崩溃后，被服务自动重启成功         | 约 5 秒       |
 
----
+- 恢复后会再通知一次，托盘图标也会变回原样。同一个问题只提醒一次。
+- 你在软件里主动关闭系统代理或 TUN、重启内核、切换订阅、正常退出，都**不会**触发提醒。
+- **只提醒，不断网**：本功能不会修改防火墙、路由或任何网络设置。
+- 系统代理的检查范围：全局代理的每一个协议（含 HTTP 和 HTTPS）都必须指向 Clash；另外，如果有别的程序开了 PAC 自动代理，盖过了全局代理，也算异常。
 
-## Promotion
+### 外观
 
-### ✈️ [AI云边 -- 全新架构机场 ClaudeBorder](https://cruise.54678999.xyz/#/register?code=58q5UJZc)
+- 新的潜艇图标。托盘图标用颜色区分状态：红色是普通状态，蓝色表示系统代理已开启，绿色表示 TUN 已开启，**灰色**表示出现异常。
+- 侧边栏标志改成 `Verge I-168`。
 
-🔥热销中使用本链接注册即送 **3 天免费试用**，每日 **1GB 流量**：👉 [点此注册](https://cruise.54678999.xyz/#/register?code=58q5UJZc)
+### 其他
 
-#### AI云边 -- 全新架构机场。
+- **禁用应用内更新**：避免被官方安装包覆盖。设置里的「自动检查更新」开关也设成了不可用。
+- **浏览器预览**：开发时可以在浏览器里直接打开界面查看（见[开发](#开发)）。
 
-- 💻 多次**技术迭代后**全新亮相。
-- 🗺 全**高速稳定**正价节点。
-- 🌏 **海外团队**，不跑路
-- 🚀 线路**冗余**设计，**自动化运维**对抗各类封锁
-- 👨‍🦲 团队架构师为**大厂**网络架构师
-- 💰 极致**稳定**，亲民价**价格**
-- 🌐 全面支持**流媒体及各AI访问**
-- 🙋 7*12小时真人客服。解决您的各类问题。
+## 安装前须知
 
-🌐 官网：👉 [https://www.claudeborder.com](https://cruise.54678999.xyz/#/register?code=58q5UJZc)
+- **暂不提供安装包**，需要[从源码构建](#从源码构建)。
+- 只在 **Windows x64** 上构建和测试过。
+- 本修改版沿用官方的程序名（`Clash Verge`）、标识符（`io.github.clash-verge-rev.clash-verge-rev`）、数据目录和系统服务，所以安装后会**原地替换**官方版，并直接使用你现有的配置：
+  - 安装前请先退出官方版；
+  - 建议先备份 `%APPDATA%\io.github.clash-verge-rev.clash-verge-rev`。
+- **想回到官方版**：重新安装官方安装包即可。本修改版多出来的 `proxy-traffic.json` 会留在数据目录里，官方版不会读取它，也不影响使用。
 
-### 🤖 [GPTKefu —— 与 Crisp 深度整合的 AI 智能客服平台](https://gptkefu.com)
+## 从源码构建
 
-- 🧠 深度理解完整对话上下文 + 图片识别，自动给出专业、精准的回复，告别机械式客服。
-- ♾️ **不限回答数量**，无额度焦虑，区别于其他按条计费的 AI 客服产品。
-- 💬 售前咨询、售后服务、复杂问题解答，全场景轻松覆盖，真实用户案例已验证效果。
-- ⚡ 3 分钟极速接入，零门槛上手，即刻提升客服效率与客户满意度。
-- 🎁 高级套餐免费试用 14 天，先体验后付费：👉 [立即试用](https://gptkefu.com)
-- 📢 智能客服TG 频道：[@crisp_ai](https://t.me/crisp_ai)
+需要准备：
 
-### ⚡️ [Anyuse —— 给 AI Agent 一站打通海内外搜索、社媒追踪与多模态 API](https://anyuse.app/?utm_source=clash-verge-rev)
-
-> 翻出去用 AI，网络只是第一步——更烦的是每个海外工具都要单独注册、过风控、绑外币卡、买包月订阅。用一个 Anyuse 账号，把这些外部能力一次接进你的 Agent。
-
-- 📡 **海内外社媒追踪与内容读取**：免养号、免折腾反爬，直接追踪 **X (Twitter)、YouTube、TikTok、Instagram** 及 **小红书、抖音、公众号** 的账号动态、帖子、评论与热点趋势。
-- 🌐 **实时联网搜索与网页抓取**：聚合 **Google、Exa、Tavily、Firecrawl、Jina** 等搜索与网页解析能力（能力目录持续更新），让 AI 随时拿到一手公开信息。
-- 🎨 **主流生图 / 生视频 / 多模态统一调用**：一个入口调用 **GPT Image、Flux、Seedream、Kling、Seedance** 等多模态模型，以及语音合成/转写、文档转换与 OCR，不用到处开会员。
-- 🔌 **原生支持 MCP / CLI / HTTP API**：一条配置直连 **Claude Code、Codex、Cursor、Claude.ai、Cherry Studio、OpenClaw** 等主流客户端，也支持 @anyuse/cli 与标准 API 接入脚本。
-- 💳 **支持支付宝 / 微信充值，按次付费不囤月费**：告别外币卡门槛和一堆闲置订阅，一个余额池用多少扣多少；调用前先报价，支持单次预算与 API Key 消费上限，不怕 Agent 刷爆额度。
-- 🎁 **新用户注册并验证邮箱即送 $1 免费体验额度**，先跑通再充值：👉 [立即体验 Anyuse](https://anyuse.app/?utm_source=clash-verge-rev)
-
----
-
-## Features
-
-- 基于性能强劲的 Rust 和 Tauri 2 框架
-- 内置[Clash.Meta(mihomo)](https://github.com/MetaCubeX/mihomo)内核，并支持切换 `Alpha` 版本内核。
-- 简洁美观的用户界面，支持自定义主题颜色、代理组/托盘图标以及 `CSS Injection`。
-- 配置文件管理和增强（Merge 和 Script），配置文件语法提示。
-- 系统代理和守卫、`TUN(虚拟网卡)` 模式。
-- 可视化节点和规则编辑
-- WebDav 配置备份和同步
-
-### FAQ
-
-Refer to [Doc FAQ Page](https://clash-verge-rev.github.io/faq/windows.html)
-
-### Donation
-
-[捐助Clash Verge Rev的开发](https://github.com/sponsors/clash-verge-rev)
-
-## Development
-
-See [CONTRIBUTING.md](./CONTRIBUTING.md) for more details.
-
-To run the development server, execute the following commands after all prerequisites for **Tauri** are installed:
+- [Tauri 2 在 Windows 上的依赖](https://v2.tauri.app/start/prerequisites/)：MSVC 生成工具和 WebView2
+- Rust `1.100.1`，版本由 `rust-toolchain.toml` 指定
+- Node.js 和 pnpm `12.29.0`
 
 ```shell
 pnpm i
-pnpm run prebuild
-pnpm dev
+pnpm run prebuild   # 下载 mihomo 内核等资源到 src-tauri/sidecar
+pnpm build          # 生成的安装包在 target/release/bundle/nsis/
 ```
 
-`pnpm dev` runs the desktop app in debug mode against the single Service
-channel: an installed service is reused, and an uninstalled one keeps the app
-in Sidecar mode. Debug sessions keep their profiles and settings in the
-isolated `.dev` application data directory.
+## 开发
 
-## Contributions
+```shell
+pnpm web:dev        # 只启动前端，在浏览器里打开，使用开发用的假数据
+pnpm dev            # 启动完整的桌面版（调试模式）
+```
 
-Issue and PR welcome!
+> [!WARNING]
+> `pnpm dev` 跟官方版用的是同一个标识符和同一个系统服务，会跟正在运行的 Clash Verge 冲突。调整界面时建议用 `pnpm web:dev`。
 
-## Acknowledgement
+开发规范见 [CONTRIBUTING.md](./CONTRIBUTING.md)。这份文档沿用上游，Issue/PR 流程以上游为准。
 
-Clash Verge rev was based on or inspired by these projects and so on:
+## 与上游的关系
 
-- [zzzgydi/clash-verge](https://github.com/zzzgydi/clash-verge): A Clash GUI based on tauri. Supports Windows, macOS and Linux.
-- [tauri-apps/tauri](https://github.com/tauri-apps/tauri): Build smaller, faster, and more secure desktop applications with a web frontend.
-- [Dreamacro/clash](https://github.com/Dreamacro/clash): A rule-based tunnel in Go.
-- [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo): A rule-based tunnel in Go.
-- [Fndroid/clash_for_windows_pkg](https://github.com/Fndroid/clash_for_windows_pkg): A Windows/macOS GUI based on Clash.
-- [vitejs/vite](https://github.com/vitejs/vite): Next generation frontend tooling. It's fast!
+- 基线是 clash-verge-rev `v2.6.0`，对应提交 `a5f58a7f`，从 2026-12-17 开始修改。
+- 全部修改可以用 `git log 136ba4d8cd12..main` 查看。
+- 上游仓库地址：<https://github.com/clash-verge-rev/clash-verge-rev>。上游功能、常见问题请看[官方文档](https://clash-verge-rev.github.io/)。
+- `docs/` 目录里的多语言 README 和预览图都是上游原版，描述的是官方版。
 
-## Privacy
+### 致谢
 
-Clash Verge Rev 不收集任何用户数据，配置与日志仅保存在本地。详见[隐私政策](./PRIVACY.md)。
+感谢 [Clash Verge Rev](https://github.com/clash-verge-rev/clash-verge-rev) 及其上游项目：
+[zzzgydi/clash-verge](https://github.com/zzzgydi/clash-verge)、
+[tauri-apps/tauri](https://github.com/tauri-apps/tauri)、
+[MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo)、
+[Dreamacro/clash](https://github.com/Dreamacro/clash)、
+[Fndroid/clash_for_windows_pkg](https://github.com/Fndroid/clash_for_windows_pkg)、
+[vitejs/vite](https://github.com/vitejs/vite)。
 
-Clash Verge Rev does not collect any user data; configuration and logs stay on
-your own device. See the [Privacy Policy](./PRIVACY.md) for details.
+---
 
-## License
+## 免责声明
 
-GPL-3.0 License. See [License here](./LICENSE) for details.
+- 本项目是个人修改版，**与 Clash Verge Rev 官方及其开发者无关**，也没有得到官方的认可或支持。使用本修改版遇到的问题，请不要反馈给官方。
+- 本软件**按「现状」提供，不附带任何担保**。因使用本软件造成的任何损失，作者不承担责任，详见 GPL-3.0 第 15、16 条。
+- 本软件只是一个网络代理客户端，不提供任何代理服务或节点。请在遵守你所在地法律法规的前提下使用。
+- 流量统计是本地估算值，仅供参考，以服务商的统计为准。
+- 异常提醒只负责通知，不能保证流量一定不会直连。
+
+## 隐私
+
+和上游一样，本软件不收集任何用户数据。配置、日志和流量统计都只保存在你自己的电脑上。详见[隐私政策](./PRIVACY.md)（沿用上游）。
+
+## 许可证
+
+本项目沿用上游的 [GPL-3.0](./LICENSE) 许可证。修改过的文件和修改内容可以在 Git 历史中查看。
