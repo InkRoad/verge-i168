@@ -68,6 +68,13 @@ async fn resolve_setup() {
         logging!(warn, Type::Setup, "DNS config initialization failed: {}", e);
     }
     if config_initialized {
+        if cfg!(windows) {
+            match crate::config::fengwo::sync_snapshot(None).await {
+                Ok(true) => crate::core::notify::announce(crate::core::notify::Refresh::Profiles),
+                Ok(false) => {}
+                Err(error) => logging!(warn, Type::Setup, "Local snapshot sync failed: {error}"),
+            }
+        }
         init_verge_config().await;
     }
     Config::verify_config_initialization().await;

@@ -264,6 +264,13 @@ function installBrowserMock() {
     current: 'mock-remote',
     items: [
       {
+        uid: 'mock-local',
+        type: 'local',
+        name: '蜂窝加速器（本地订阅）',
+        file: 'mock-local.yaml',
+        updated: Math.floor(NOW / 1000),
+      },
+      {
         uid: 'mock-remote',
         type: 'remote',
         name: 'Demo Subscription',
@@ -287,6 +294,7 @@ function installBrowserMock() {
     ],
   }
 
+  let snapshotSource: string | null = null
   const handlers: Record<string, (args: Args) => unknown> = {
     get_verge_config: () => state.verge,
     patch_verge_config: ({ payload }) => {
@@ -336,6 +344,16 @@ function installBrowserMock() {
     get_system_hostname: () => 'preview',
     get_proxy_view: proxyView,
     get_profiles: () => profiles,
+    sync_fengwo_snapshot: () => false,
+    get_fengwo_source: () => snapshotSource,
+    set_fengwo_source: ({ path }) => {
+      snapshotSource = path as string | null
+      return null
+    },
+    'plugin:dialog|open': ({ options }) =>
+      (options as { directory?: boolean }).directory
+        ? 'D:\\Demo\\profiles'
+        : 'D:\\Demo\\profiles\\snapshot.yaml',
     get_next_update_time: () => null,
     get_clash_logs: () => LOG_LINES,
     get_runtime_logs: () => ({}),

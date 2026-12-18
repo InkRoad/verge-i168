@@ -66,7 +66,7 @@ fn parse_mapping(yaml_str: String, path: PathBuf) -> Result<Mapping> {
 }
 
 /// A float like `1234e123` loses its hex text, so retry with short-ids quoted and keep that only if nothing else changed.
-fn parse_short_id_text(yaml: &str, path: &Path) -> serde_yaml_ng::Result<Value> {
+pub(crate) fn parse_short_id_text(yaml: &str, path: &Path) -> serde_yaml_ng::Result<Value> {
     let value = serde_yaml_ng::from_str::<Value>(yaml)?;
     if !has_numeric_short_id(&value) {
         return Ok(value);

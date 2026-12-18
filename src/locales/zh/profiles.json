@@ -1,6 +1,18 @@
 {
+  "snapshot": {
+    "title": "快照来源",
+    "default": "默认目录",
+    "folder": "选择文件夹",
+    "file": "选择文件",
+    "path": "自定义路径",
+    "hint": "默认从蜂窝目录查找数字命名的 YAML。自选文件夹只能包含一份 YAML，也可以直接指定文件。",
+    "apply": "保存后，下次启动或点击同步时生效。"
+  },
   "page": {
     "actions": {
+      "syncSnapshot": "同步蜂窝本地快照",
+      "snapshotSynced": "已同步蜂窝本地快照",
+      "snapshotCurrent": "本地节点已是最新",
       "updateAll": "更新所有订阅",
       "viewRuntimeConfig": "查看运行时订阅",
       "reactivate": "重新激活订阅",

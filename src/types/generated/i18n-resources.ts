@@ -480,6 +480,9 @@ export interface TranslationResources {
         actions: {
           import: string
           reactivate: string
+          snapshotCurrent: string
+          snapshotSynced: string
+          syncSnapshot: string
           updateAll: string
           viewRuntimeConfig: string
         }
@@ -535,6 +538,15 @@ export interface TranslationResources {
           }
           placeholder: string
         }
+        title: string
+      }
+      snapshot: {
+        apply: string
+        default: string
+        file: string
+        folder: string
+        hint: string
+        path: string
         title: string
       }
     }

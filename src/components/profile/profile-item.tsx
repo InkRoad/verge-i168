@@ -3,10 +3,13 @@ import {
   CheckBoxOutlineBlankRounded,
   CheckBoxRounded,
   DragIndicatorRounded,
+  FolderOpenRounded,
   RefreshRounded,
+  SyncRounded,
 } from '@mui/icons-material'
 import {
   Box,
+  Button,
   CircularProgress,
   IconButton,
   keyframes,
@@ -37,6 +40,7 @@ import {
   getNextUpdateTime,
   readProfileFile,
   saveProfileFile,
+  syncFengwoSnapshot,
   updateProfile,
   viewProfile,
 } from '@/services/cmds'
@@ -53,6 +57,7 @@ import { openExternalUrl } from '@/utils/open-external-url'
 import parseTraffic from '@/utils/parse-traffic'
 
 import { EnhanceHint } from './enhance-hint'
+import { FengwoSourceDialog } from './fengwo-source-dialog'
 import { ProfileBox } from './profile-box'
 import { ProxiesEditorViewer } from './proxies-editor-viewer'
 import { QrViewer } from './qr-viewer'
@@ -133,6 +138,7 @@ const ProfileItemBase = (props: ProfileItemProps) => {
   })
 
   const { t } = useTranslation()
+  const [sourceOpen, setSourceOpen] = useState(false)
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null)
   const [position, setPosition] = useState({ left: 0, top: 0 })
   const loadingCache = useProfileLoadingCache()
@@ -264,6 +270,8 @@ const ProfileItemBase = (props: ProfileItemProps) => {
   }, [completedUpdateRevision, fetchNextUpdateTime])
 
   const hasUrl = !!itemData.url
+  const isFengwo =
+    itemData.type === 'local' && !hasUrl && name === '蜂窝加速器（本地订阅）'
   const hasExtra = !!extra // only subscription url has extra info
   const hasHome = !!itemData.home // only subscription url has home page
 
@@ -405,6 +413,25 @@ const ProfileItemBase = (props: ProfileItemProps) => {
   /// 0 不使用任何代理
   /// 1 使用订阅好的代理
   /// 2 至少使用一个代理，根据订阅，如果没订阅，默认使用系统代理
+  const onSyncSnapshot = useLockFn(async () => {
+    setLoading(true)
+    try {
+      const result = await mutate(() => syncFengwoSnapshot(itemData.uid!), {
+        id: `update-profile:${itemData.uid}`,
+      })
+      if (result.value) void mutateProfiles()
+      showNotice.success(
+        result.value
+          ? 'profiles.page.actions.snapshotSynced'
+          : 'profiles.page.actions.snapshotCurrent',
+      )
+    } catch {
+      // mutate reports the backend error.
+    } finally {
+      setLoading(false)
+    }
+  })
+
   const onUpdate = useLockFn(async (type: 0 | 1 | 2): Promise<void> => {
     setAnchorEl(null)
     setLoading(true)
@@ -740,9 +767,13 @@ const ProfileItemBase = (props: ProfileItemProps) => {
             </Typography>
           </Box>
 
-          {hasUrl && (
+          {(hasUrl || (isFengwo && !batchMode)) && (
             <IconButton
-              title={t('shared.actions.refresh')}
+              title={
+                isFengwo
+                  ? t('profiles.page.actions.syncSnapshot')
+                  : t('shared.actions.refresh')
+              }
               sx={{
                 position: 'absolute',
                 p: '3px',
@@ -758,10 +789,15 @@ const ProfileItemBase = (props: ProfileItemProps) => {
                 if (activating || loading) {
                   return
                 }
-                onUpdate(1)
+                if (isFengwo) void onSyncSnapshot()
+                else void onUpdate(1)
               }}
             >
-              <RefreshRounded color="inherit" />
+              {isFengwo ? (
+                <SyncRounded color="inherit" />
+              ) : (
+                <RefreshRounded color="inherit" />
+              )}
             </IconButton>
           )}
         </Box>
@@ -836,6 +872,27 @@ const ProfileItemBase = (props: ProfileItemProps) => {
           </Box>
         ) : (
           <Box sx={{ ...boxStyle, fontSize: 12, justifyContent: 'flex-end' }}>
+            {isFengwo && !batchMode && (
+              <Button
+                size="small"
+                color="inherit"
+                disabled={loading || activating}
+                startIcon={<FolderOpenRounded />}
+                sx={{
+                  mr: 'auto',
+                  px: 0,
+                  py: 0,
+                  minWidth: 0,
+                  textTransform: 'none',
+                }}
+                onClick={(event) => {
+                  event.stopPropagation()
+                  setSourceOpen(true)
+                }}
+              >
+                {t('profiles.snapshot.title')}
+              </Button>
+            )}
             <span title={t('shared.labels.updateTime')}>
               {parseExpire(updated!)}
             </span>
@@ -847,6 +904,9 @@ const ProfileItemBase = (props: ProfileItemProps) => {
           style={{ opacity: total > 0 ? 1 : 0 }}
         />
       </ProfileBox>
+      {sourceOpen && (
+        <FengwoSourceDialog onClose={() => setSourceOpen(false)} />
+      )}
 
       <Menu
         open={!!anchorEl}

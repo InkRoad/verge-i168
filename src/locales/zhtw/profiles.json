@@ -1,6 +1,18 @@
 {
+  "snapshot": {
+    "title": "快照來源",
+    "default": "預設目錄",
+    "folder": "選擇資料夾",
+    "file": "選擇檔案",
+    "path": "自訂路徑",
+    "hint": "預設在蜂窩目錄中尋找數字命名的 YAML。自選資料夾只能包含一份 YAML，也可以直接指定檔案。",
+    "apply": "儲存後，下次啟動或按下同步時生效。"
+  },
   "page": {
     "actions": {
+      "syncSnapshot": "同步蜂窩本機快照",
+      "snapshotSynced": "已同步蜂窩本機快照",
+      "snapshotCurrent": "本機節點已是最新",
       "updateAll": "更新所有訂閱",
       "viewRuntimeConfig": "查看執行時訂閱",
       "reactivate": "重新啟用訂閱",

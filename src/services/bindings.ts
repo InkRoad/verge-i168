@@ -149,6 +149,11 @@ export const commands = {
     __TAURI_INVOKE<null>('reorder_profile', { activeId, overId }),
   updateProfile: (index: string, option: PrfOption_Deserialize | null) =>
     __TAURI_INVOKE<null>('update_profile', { index, option }),
+  getFengwoSource: () => __TAURI_INVOKE<string | null>('get_fengwo_source'),
+  setFengwoSource: (path: string | null) =>
+    __TAURI_INVOKE<null>('set_fengwo_source', { path }),
+  syncFengwoSnapshot: (index: string) =>
+    __TAURI_INVOKE<boolean>('sync_fengwo_snapshot', { index }),
   deleteProfile: (index: string) =>
     __TAURI_INVOKE<null>('delete_profile', { index }),
   readProfileFile: (index: string) =>

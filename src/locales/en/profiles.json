@@ -1,6 +1,18 @@
 {
+  "snapshot": {
+    "title": "Snapshot source",
+    "default": "Default folder",
+    "folder": "Choose folder",
+    "file": "Choose file",
+    "path": "Custom path",
+    "hint": "The default folder uses a numeric YAML filename. Choose a folder containing one YAML file or select a specific file.",
+    "apply": "Changes apply on next launch or manual sync."
+  },
   "page": {
     "actions": {
+      "syncSnapshot": "Sync local Fengwo snapshot",
+      "snapshotSynced": "Local Fengwo snapshot synced",
+      "snapshotCurrent": "Local nodes are up to date",
       "updateAll": "Update All Profiles",
       "viewRuntimeConfig": "View Runtime Config",
       "reactivate": "Reactivate Profiles",

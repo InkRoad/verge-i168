@@ -140,6 +140,24 @@ pub async fn create_profile(item: ProfileCreate, file_data: Option<std::string::
 
 #[tauri::command]
 #[specta::specta]
+pub async fn get_fengwo_source() -> CmdResult<Option<std::string::String>> {
+    crate::config::fengwo::source_override().await.stringify_err()
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn set_fengwo_source(path: Option<std::string::String>) -> CmdResult {
+    crate::config::fengwo::set_source(path).await.stringify_err()
+}
+
+#[tauri::command]
+#[specta::specta]
+pub async fn sync_fengwo_snapshot(index: std::string::String) -> CmdResult<bool> {
+    crate::config::fengwo::sync_snapshot(Some(&index)).await.stringify_err()
+}
+
+#[tauri::command]
+#[specta::specta]
 pub async fn update_profile(index: std::string::String, option: Option<PrfOption>) -> CmdResult {
     let index: String = index.into();
     match feat::update_profile(&index, option.as_ref(), true).await {

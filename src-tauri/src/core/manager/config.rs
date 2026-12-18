@@ -291,6 +291,19 @@ impl CoreManager {
         true
     }
 
+    pub(crate) async fn apply_claimed_profile_update(
+        &self,
+        _guard: &ConfigUpdateGuard<'_>,
+    ) -> Result<ValidationOutcome> {
+        if handle::Handle::global().is_exiting() {
+            return Ok(ValidationOutcome::Skipped {
+                reason: ValidationSkipReason::Exiting,
+            });
+        }
+        self.set_last_update(Instant::now());
+        self.perform_config_update(None).await
+    }
+
     async fn perform_config_update(&self, profiles: Option<&IProfiles>) -> Result<ValidationOutcome> {
         let runtime = Config::runtime().await;
         let transaction = DraftTransaction::begin(vec![&runtime])?;

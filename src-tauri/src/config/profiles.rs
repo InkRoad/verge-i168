@@ -177,7 +177,7 @@ async fn patch_item(profiles: &mut IProfiles, uid: &str, item: &PrfItem) -> Resu
     bail!("failed to find the profile item \"uid:{uid}\"")
 }
 
-fn validate_profile_file(file: &str) -> Result<()> {
+pub(super) fn validate_profile_file(file: &str) -> Result<()> {
     let mut components = Path::new(file).components();
     if file.is_empty()
         || file.contains('/')

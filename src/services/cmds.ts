@@ -85,6 +85,14 @@ export async function reorderProfile(activeId: string, overId: string) {
   return commands.reorderProfile(activeId, overId)
 }
 
+export const getFengwoSource = () => commands.getFengwoSource()
+export const setFengwoSource = (path: string | null) =>
+  commands.setFengwoSource(path)
+
+export function syncFengwoSnapshot(index: string) {
+  return commands.syncFengwoSnapshot(index)
+}
+
 export async function updateProfile(index: string, option?: IProfileOption) {
   return commands.updateProfile(index, option ?? null)
 }
