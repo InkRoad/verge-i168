@@ -12,10 +12,10 @@ notifications:
     'off': Der Systemproxy wurde deaktiviert.
   systemProxyFailed:
     title: Systemproxy
-    body: Der Systemproxy konnte nicht gesetzt werden. Öffnen Sie Clash Verge, um zu sehen, warum.
+    body: Der Systemproxy konnte nicht gesetzt werden. Öffnen Sie Verge I-168, um zu sehen, warum.
   systemProxyGuardStopped:
     title: Systemproxy-Wächter
-    body: Nach mehreren Fehlversuchen in Folge gestoppt. Öffnen Sie Clash Verge, um zu sehen, warum.
+    body: Nach mehreren Fehlversuchen in Folge gestoppt. Öffnen Sie Verge I-168, um zu sehen, warum.
   tunModeToggled:
     title: TUN-Modus
     'on': Der TUN-Modus wurde aktiviert.
@@ -28,7 +28,7 @@ notifications:
     body: Profil reaktiviert.
   appQuit:
     title: Beenden steht bevor
-    body: Clash Verge wird gleich beendet.
+    body: Verge I-168 wird gleich beendet.
 service:
   adminInstallPrompt: Für die Installation des Clash-Verge-Dienstes sind Administratorrechte erforderlich.
   adminUninstallPrompt: Für die Deinstallation des Clash-Verge-Dienstes sind Administratorrechte erforderlich.

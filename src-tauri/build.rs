@@ -37,7 +37,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     #[cfg(not(feature = "clippy"))]
-    tauri_build::build();
+    {
+        println!("cargo:rerun-if-changed=icons/icon.ico");
+        tauri_build::build();
+    }
 
     Ok(())
 }

@@ -361,8 +361,8 @@ function installBrowserMock() {
       state.downTotal = 0
       return null
     },
-    'plugin:app|version': () => '2.6.0',
-    'plugin:app|name': () => 'Clash Verge',
+    'plugin:app|version': () => '1.0.0',
+    'plugin:app|name': () => 'Verge I-168',
     'plugin:window|is_visible': () => true,
     'plugin:mihomo|get_version': () => ({ meta: true, version: 'v1.19.35' }),
     'plugin:mihomo|get_proxies': proxies,

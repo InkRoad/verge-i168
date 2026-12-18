@@ -19,13 +19,13 @@ pub(crate) fn report_error(error: &anyhow::Error) {
     });
     let message = match log_result {
         Ok(path) => format!(
-            "Clash Verge could not start.\n\n{detail}\n\nDiagnostic log:\n{}",
+            "Verge I-168 could not start.\n\n{detail}\n\nDiagnostic log:\n{}",
             path.display()
         ),
         Err(log_error) => {
             eprintln!("[clash-verge] failed to write startup log: {log_error:#}");
             format!(
-                "Clash Verge could not start.\n\n{detail}\n\nThe diagnostic log could not be written:\n{log_error:#}"
+                "Verge I-168 could not start.\n\n{detail}\n\nThe diagnostic log could not be written:\n{log_error:#}"
             )
         }
     };
@@ -44,7 +44,7 @@ fn show_error_dialog(message: &str) {
 
     gtk::MessageDialog::builder()
         .message_type(gtk::MessageType::Error)
-        .title("Clash Verge startup failed")
+        .title("Verge I-168 startup failed")
         .text(message)
         .buttons(gtk::ButtonsType::Ok)
         .build()
@@ -55,7 +55,7 @@ fn show_error_dialog(message: &str) {
 fn show_error_dialog(message: &str) {
     let _ = rfd::MessageDialog::new()
         .set_level(rfd::MessageLevel::Error)
-        .set_title("Clash Verge startup failed")
+        .set_title("Verge I-168 startup failed")
         .set_description(message)
         .set_buttons(rfd::MessageButtons::Ok)
         .show();

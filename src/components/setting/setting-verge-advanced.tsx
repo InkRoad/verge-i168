@@ -193,7 +193,10 @@ const SettingVergeAdvanced = ({ onError: _ }: Props) => {
           />
         }
       >
-        <Typography sx={{ py: '7px', pr: 1 }}>
+        <Typography
+          title={`Based on Clash Verge Rev v${version.split('-')[0]} · InkRoad`}
+          sx={{ py: '7px', pr: 1 }}
+        >
           Verge I-168 · v{version}
         </Typography>
       </SettingItem>

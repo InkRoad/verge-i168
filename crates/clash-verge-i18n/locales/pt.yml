@@ -12,10 +12,10 @@ notifications:
     'off': O proxy do sistema foi desativado.
   systemProxyFailed:
     title: Proxy do sistema
-    body: Não foi possível definir o proxy do sistema. Abra o Clash Verge para ver o motivo.
+    body: Não foi possível definir o proxy do sistema. Abra o Verge I-168 para ver o motivo.
   systemProxyGuardStopped:
     title: Proteção do proxy do sistema
-    body: A proteção parou após várias falhas de execução. Abra o Clash Verge para ver o motivo.
+    body: A proteção parou após várias falhas de execução. Abra o Verge I-168 para ver o motivo.
   tunModeToggled:
     title: Modo TUN
     'on': O modo TUN foi ativado.
@@ -28,10 +28,10 @@ notifications:
     body: Perfil reativado.
   appQuit:
     title: Prestes a sair
-    body: O Clash Verge está prestes a sair.
+    body: O Verge I-168 está prestes a sair.
 service:
-  adminInstallPrompt: A instalação do serviço do Clash Verge requer privilégios de administrador.
-  adminUninstallPrompt: A desinstalação do serviço do Clash Verge requer privilégios de administrador.
+  adminInstallPrompt: A instalação do serviço do Verge I-168 requer privilégios de administrador.
+  adminUninstallPrompt: A desinstalação do serviço do Verge I-168 requer privilégios de administrador.
 core:
   alreadyRunning: 'Não é possível iniciar o núcleo: já há um processo do núcleo em execução. Feche o aplicativo correspondente ou encerre o processo remanescente e tente novamente. Se o problema persistir, reinicie o computador.'
 launchGuard:

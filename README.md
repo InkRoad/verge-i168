@@ -14,7 +14,7 @@ An unofficial, personal modification of Clash Verge Rev v2.6.0 for Windows.
 
 > [!IMPORTANT]
 > 这是**非官方**修改版，与 Clash Verge Rev 官方项目无关。使用中遇到的问题请不要反馈给官方。
-> 安装后会**原地替换**已装的官方 Clash Verge，详见[安装前须知](#安装前须知)。
+> 首次切换请先卸载旧版并保留用户数据，详见[安装前须知](#安装前须知)。
 
 ## 修改内容
 
@@ -62,10 +62,9 @@ An unofficial, personal modification of Clash Verge Rev v2.6.0 for Windows.
 
 - **暂不提供安装包**，需要[从源码构建](#从源码构建)。
 - 只在 **Windows x64** 上构建和测试过。
-- 本修改版沿用官方的程序名（`Clash Verge`）、标识符（`io.github.clash-verge-rev.clash-verge-rev`）、数据目录和系统服务，所以安装后会**原地替换**官方版，并直接使用你现有的配置：
-  - 安装前请先退出官方版；
-  - 建议先备份 `%APPDATA%\io.github.clash-verge-rev.clash-verge-rev`。
-- **想回到官方版**：重新安装官方安装包即可。本修改版多出来的 `proxy-traffic.json` 会留在数据目录里，官方版不会读取它，也不影响使用。
+- Windows 版使用独立的产品名 Verge I-168 和程序名 `verge-i168.exe`，与 Clash Verge 共用用户数据和系统服务。请勿并存。
+- 首次迁移或切回官方版时，先备份 `%APPDATA%\io.github.clash-verge-rev.clash-verge-rev`，退出并卸载原程序，**不要勾选删除用户数据**。安装后检查服务、TUN 和系统代理，必要时重新安装服务或重新固定任务栏图标。
+- 后续 Verge I-168 版本可沿用同一安装目录。界面版本 `2.6.0-I168.1` 表示上游版本和修改版修订号，Windows 安装版本从 `1.0.0` 独立递增。
 
 ## 从源码构建
 

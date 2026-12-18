@@ -12,10 +12,10 @@ notifications:
     'off': Đã tắt proxy hệ thống.
   systemProxyFailed:
     title: Proxy hệ thống
-    body: Không đặt được proxy hệ thống. Mở Clash Verge để xem nguyên nhân.
+    body: Không đặt được proxy hệ thống. Mở Verge I-168 để xem nguyên nhân.
   systemProxyGuardStopped:
     title: Bảo vệ proxy hệ thống
-    body: Tiến trình bảo vệ đã dừng sau nhiều lần chạy thất bại. Mở Clash Verge để xem nguyên nhân.
+    body: Tiến trình bảo vệ đã dừng sau nhiều lần chạy thất bại. Mở Verge I-168 để xem nguyên nhân.
   tunModeToggled:
     title: Chế độ TUN
     'on': Đã bật chế độ TUN.
@@ -28,10 +28,10 @@ notifications:
     body: Đã kích hoạt lại cấu hình.
   appQuit:
     title: Sắp thoát
-    body: Clash Verge sắp thoát.
+    body: Verge I-168 sắp thoát.
 service:
-  adminInstallPrompt: Cài dịch vụ Clash Verge cần quyền quản trị viên.
-  adminUninstallPrompt: Gỡ dịch vụ Clash Verge cần quyền quản trị viên.
+  adminInstallPrompt: Cài dịch vụ Verge I-168 cần quyền quản trị viên.
+  adminUninstallPrompt: Gỡ dịch vụ Verge I-168 cần quyền quản trị viên.
 core:
   alreadyRunning: 'Không thể khởi động core: đã có một tiến trình core đang chạy. Hãy đóng ứng dụng liên quan hoặc dừng tiến trình còn sót lại rồi thử lại. Nếu lỗi vẫn tiếp diễn, hãy khởi động lại máy tính.'
 launchGuard:

@@ -673,11 +673,11 @@
         "coreAlreadyRunning": "Không thể khởi động core: đã có một tiến trình core đang chạy. Hãy đóng ứng dụng liên quan hoặc dừng tiến trình còn sót lại rồi thử lại. Nếu lỗi vẫn tiếp diễn, hãy khởi động lại máy tính."
       },
       "sysproxy": {
-        "privilegeRequired": "Không thể đặt proxy hệ thống: macOS đã từ chối thay đổi do thiếu quyền. Hãy cài dịch vụ Clash Verge; quản trị viên cũng có thể tắt yêu cầu mật khẩu quản trị cho cài đặt toàn hệ thống trong phần tuỳ chọn nâng cao của Cài đặt hệ thống → Quyền riêng tư & Bảo mật.",
+        "privilegeRequired": "Không thể đặt proxy hệ thống: macOS đã từ chối thay đổi do thiếu quyền. Hãy cài dịch vụ Verge I-168; quản trị viên cũng có thể tắt yêu cầu mật khẩu quản trị cho cài đặt toàn hệ thống trong phần tuỳ chọn nâng cao của Cài đặt hệ thống → Quyền riêng tư & Bảo mật.",
         "directFallback": "Không đặt được proxy hệ thống; lưu lượng đã được chuyển về kết nối trực tiếp.",
         "guardStopped": "Tiến trình bảo vệ proxy hệ thống đã dừng sau nhiều lần chạy thất bại. Proxy hệ thống không còn được giữ nguyên nữa.",
-        "sidecarWhileServiceReady": "Không thể đặt proxy hệ thống vì core vẫn đang chạy dưới dạng Sidecar, dù dịch vụ Clash Verge đã sẵn sàng. Hãy khởi động lại core để chuyển sang chế độ dịch vụ.",
-        "coreNotReady": "Không thể bật proxy hệ thống vì core chưa chạy. Hãy khởi động core (hoặc cài/sửa chữa dịch vụ Clash Verge) rồi thử lại.",
+        "sidecarWhileServiceReady": "Không thể đặt proxy hệ thống vì core vẫn đang chạy dưới dạng Sidecar, dù dịch vụ Verge I-168 đã sẵn sàng. Hãy khởi động lại core để chuyển sang chế độ dịch vụ.",
+        "coreNotReady": "Không thể bật proxy hệ thống vì core chưa chạy. Hãy khởi động core (hoặc cài/sửa chữa dịch vụ Verge I-168) rồi thử lại.",
         "systemCallFailed": "Không ghi được proxy hệ thống vì lệnh gọi hệ thống của Windows thất bại. Lỗi này thường chỉ tạm thời, hãy thử lại."
       }
     },

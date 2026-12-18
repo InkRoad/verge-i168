@@ -12,10 +12,10 @@ notifications:
     'off': System proxy has been disabled.
   systemProxyFailed:
     title: Proxy Sistem
-    body: Proxy sistem tidak dapat diatur. Buka Clash Verge untuk melihat alasannya.
+    body: Proxy sistem tidak dapat diatur. Buka Verge I-168 untuk melihat alasannya.
   systemProxyGuardStopped:
     title: Penjaga Proxy Sistem
-    body: Berhenti setelah gagal beberapa kali berturut-turut. Buka Clash Verge untuk melihat alasannya.
+    body: Berhenti setelah gagal beberapa kali berturut-turut. Buka Verge I-168 untuk melihat alasannya.
   tunModeToggled:
     title: Mode TUN
     'on': TUN mode has been enabled.
@@ -28,10 +28,10 @@ notifications:
     body: Profil diaktifkan kembali.
   appQuit:
     title: Akan Keluar
-    body: Clash Verge akan keluar.
+    body: Verge I-168 akan keluar.
 service:
-  adminInstallPrompt: Menginstal layanan Clash Verge memerlukan hak administrator.
-  adminUninstallPrompt: Menghapus instalasi layanan Clash Verge memerlukan hak administrator.
+  adminInstallPrompt: Menginstal layanan Verge I-168 memerlukan hak administrator.
+  adminUninstallPrompt: Menghapus instalasi layanan Verge I-168 memerlukan hak administrator.
 core:
   alreadyRunning: 'Tidak dapat memulai inti: proses inti sudah berjalan. Tutup aplikasi terkait atau hentikan proses yang tersisa, lalu coba lagi. Jika masalah berlanjut, mulai ulang komputer.'
 launchGuard:

@@ -12,10 +12,10 @@ notifications:
     'off': 系統代理已關閉。
   systemProxyFailed:
     title: 系統代理
-    body: 系統代理設定失敗。開啟 Clash Verge 查看原因。
+    body: 系統代理設定失敗。開啟 Verge I-168 查看原因。
   systemProxyGuardStopped:
     title: 系統代理守衛
-    body: 連續多次失敗後已停止守衛。開啟 Clash Verge 查看原因。
+    body: 連續多次失敗後已停止守衛。開啟 Verge I-168 查看原因。
   tunModeToggled:
     title: 虛擬網路介面卡模式
     'on': 虛擬網路介面卡模式已啟用。
@@ -28,7 +28,7 @@ notifications:
     body: 訂閱已啟用。
   appQuit:
     title: 即將退出
-    body: Clash Verge 即將退出。
+    body: Verge I-168 即將退出。
   healthAlert:
     systemProxyLost:
       title: 系統代理已中斷
@@ -44,9 +44,9 @@ notifications:
       body: TUN 虛擬網卡重新就緒。
     coreLost:
       title: 核心無法使用
-      body: 核心意外結束且沒有恢復，代理已失效。開啟 Clash Verge 查看原因。
+      body: 核心意外結束且沒有恢復，代理已失效。開啟 Verge I-168 查看原因。
     coreUnreachable:
-      body: 與核心的連線中斷，或服務被其他程式接管，代理可能已失效。開啟 Clash Verge 查看原因。
+      body: 與核心的連線中斷，或服務被其他程式接管，代理可能已失效。開啟 Verge I-168 查看原因。
     coreBack:
       title: 核心已恢復
       body: 核心重新執行了。
@@ -54,8 +54,8 @@ notifications:
       title: 核心曾當機
       body: 核心意外結束，服務已自動將它重新啟動。
 service:
-  adminInstallPrompt: 安裝 Clash Verge 服務需要管理員權限
-  adminUninstallPrompt: 解除安裝 Clash Verge 服務需要管理員權限
+  adminInstallPrompt: 安裝 Verge I-168 服務需要管理員權限
+  adminUninstallPrompt: 解除安裝 Verge I-168 服務需要管理員權限
 core:
   alreadyRunning: 無法啟動核心：已有核心程序正在執行。請結束相關應用程式或清理殘留程序後重試。若仍無法解決，請重新啟動電腦。
 launchGuard:

@@ -1,7 +1,11 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "Verge I-168",
+  "mainBinaryName": "verge-i168",
+  "version": "1.0.0",
   "identifier": "io.github.clash-verge-rev.clash-verge-rev",
   "bundle": {
+    "publisher": "InkRoad",
     "targets": ["nsis"],
     "windows": {
       "certificateThumbprint": null,
