@@ -1102,6 +1102,7 @@ dependencies = [
  "clash-verge-backup-archive",
  "clash-verge-config-render",
  "clash-verge-draft",
+ "clash-verge-health-alert",
  "clash-verge-i18n",
  "clash-verge-limiter",
  "clash-verge-logging",
@@ -1212,6 +1213,10 @@ dependencies = [
  "thiserror 2.0.21",
  "tokio",
 ]
+
+[[package]]
+name = "clash-verge-health-alert"
+version = "0.1.0"
 
 [[package]]
 name = "clash-verge-i18n"

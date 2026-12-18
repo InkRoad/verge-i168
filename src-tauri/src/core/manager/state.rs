@@ -438,6 +438,9 @@ impl CoreManager {
         drop(process);
         proxy_control::stop_guard().await;
         self.core_stopped();
+        // An intentional stop takes the process out of the session first, so only an exit
+        // nobody asked for gets here.
+        crate::core::health_alert::core_exited(crate::core::health_alert::CoreLoss::Crashed);
         #[cfg(target_os = "macos")]
         crate::utils::resolve::dns::sync_public_dns().await;
     }

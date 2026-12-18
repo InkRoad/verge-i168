@@ -44,6 +44,7 @@ clash-verge-proxy-view = { workspace = true }
 clash-verge-profile = { workspace = true }
 clash-verge-backup-archive = { workspace = true }
 clash-verge-proxy-traffic = { workspace = true }
+clash-verge-health-alert = { workspace = true }
 tauri-plugin-clash-verge-sysinfo = { workspace = true }
 tauri-plugin-clipboard-manager = { workspace = true }
 tauri = { workspace = true, features = [

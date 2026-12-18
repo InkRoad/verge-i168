@@ -17,6 +17,7 @@ members = [
   "crates/clash-verge-profile",
   "crates/clash-verge-backup-archive",
   "crates/clash-verge-proxy-traffic",
+  "crates/clash-verge-health-alert",
 ]
 resolver = "2"
 
@@ -74,6 +75,7 @@ clash-verge-proxy-view = { path = "crates/clash-verge-proxy-view" }
 clash-verge-profile = { path = "crates/clash-verge-profile" }
 clash-verge-backup-archive = { path = "crates/clash-verge-backup-archive" }
 clash-verge-proxy-traffic = { path = "crates/clash-verge-proxy-traffic" }
+clash-verge-health-alert = { path = "crates/clash-verge-health-alert" }
 tracing-estuary = { git = "https://github.com/Tunglies/tracing-estuary.git", branch = "main" }
 tauri-plugin-clash-verge-sysinfo = { path = "crates/tauri-plugin-clash-verge-sysinfo" }
 tracing = "0.1.45"
@@ -120,6 +122,7 @@ deelevate = "0.2.0"
 windows-sys = { version = "0.101.0", features = [
   "Win32_Foundation",
   "Win32_NetworkManagement_IpHelper",
+  "Win32_NetworkManagement_Ndis",
   "Win32_Networking_WinSock",
   "Win32_Security",
   "Win32_Security_Authorization",

@@ -65,6 +65,8 @@ enum IconKind {
     Common,
     SysProxy,
     Tun,
+    /// A proxy path the user turned on has failed; overrides the others.
+    Alert,
 }
 
 pub struct Tray {
@@ -77,7 +79,9 @@ impl TrayState {
     async fn get_tray_icon(verge: &IVerge) -> (bool, Cow<'_, [u8]>) {
         let tun_mode = verge.enable_tun_mode.unwrap_or(false) && crate::core::runstate::RUN_STATE.state().tun_capable();
         let system_mode = verge.enable_system_proxy.unwrap_or(false);
-        let kind = if tun_mode {
+        let kind = if !crate::core::health_alert::active().is_empty() {
+            IconKind::Alert
+        } else if tun_mode {
             IconKind::Tun
         } else if system_mode {
             IconKind::SysProxy
@@ -92,6 +96,8 @@ impl TrayState {
             IconKind::Common => (verge.common_tray_icon.unwrap_or(false), "common"),
             IconKind::SysProxy => (verge.sysproxy_tray_icon.unwrap_or(false), "sysproxy"),
             IconKind::Tun => (verge.tun_tray_icon.unwrap_or(false), "tun"),
+            // Never customised: the alert must look the same everywhere.
+            IconKind::Alert => (false, "alert"),
         };
 
         if custom_enabled
@@ -118,6 +124,7 @@ impl TrayState {
                             Cow::Borrowed(include_bytes!("../../../icons/tray-icon-sys-mono-new.ico"))
                         }
                         IconKind::Tun => Cow::Borrowed(include_bytes!("../../../icons/tray-icon-tun-mono-new.ico")),
+                        IconKind::Alert => Cow::Borrowed(include_bytes!("../../../icons/tray-icon-alert.ico")),
                     },
                 );
             }
@@ -132,6 +139,7 @@ impl TrayState {
                 IconKind::Common => Cow::Borrowed(include_bytes!("../../../icons/tray-icon.ico")),
                 IconKind::SysProxy => Cow::Borrowed(include_bytes!("../../../icons/tray-icon-sys.ico")),
                 IconKind::Tun => Cow::Borrowed(include_bytes!("../../../icons/tray-icon-tun.ico")),
+                IconKind::Alert => Cow::Borrowed(include_bytes!("../../../icons/tray-icon-alert.ico")),
             },
         )
     }
@@ -346,7 +354,7 @@ impl Tray {
 
         let reassembled_version = *TOOLTIP_VERSION;
 
-        let tooltip = format!(
+        let mut tooltip = format!(
             "Verge I-168 {}\n{}: {}\n{}: {}\n{}: {}",
             reassembled_version,
             sys_proxy_text,
@@ -356,6 +364,11 @@ impl Tray {
             profile_text,
             current_profile_name
         );
+        for problem in crate::core::health_alert::active() {
+            let (title, _) = crate::core::notify::desktop::health_alert_keys(problem, false);
+            tooltip.push_str("\n⚠ ");
+            tooltip.push_str(&clash_verge_i18n::t!(title));
+        }
 
         let Some(tray) = app_handle.tray_by_id(TRAY_ID) else {
             logging!(warn, Type::Tray, "Failed to update tray tooltip: tray not found");

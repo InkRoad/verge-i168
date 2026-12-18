@@ -155,6 +155,8 @@ impl CoreManager {
         let mut startup_error = self.startup_error.lock();
         self.run_state.core_started(mode);
         *startup_error = None;
+        drop(startup_error);
+        crate::core::health_alert::core_running();
     }
 
     /// The Core is no longer running, for any reason.

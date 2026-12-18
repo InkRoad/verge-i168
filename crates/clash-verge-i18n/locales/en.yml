@@ -29,6 +29,30 @@ notifications:
   appQuit:
     title: About to Exit
     body: Clash Verge is about to exit.
+  healthAlert:
+    systemProxyLost:
+      title: System proxy lost
+      body: The system proxy was turned off or changed by other software. Traffic may be going direct.
+    systemProxyBack:
+      title: System proxy restored
+      body: The system proxy points at Clash again.
+    tunLost:
+      title: TUN lost
+      body: The TUN adapter is gone. Traffic may be going direct.
+    tunBack:
+      title: TUN restored
+      body: The TUN adapter is back.
+    coreLost:
+      title: Core unavailable
+      body: The core exited unexpectedly and did not come back, so the proxy is down. Open Clash Verge to see why.
+    coreUnreachable:
+      body: The connection to the core was lost, or another program took over the service, so the proxy may be down. Open Clash Verge to see why.
+    coreBack:
+      title: Core restored
+      body: The core is running again.
+    coreRestarted:
+      title: Core crashed
+      body: The core exited unexpectedly and the service restarted it.
 service:
   adminInstallPrompt: Installing the Clash Verge service requires administrator privileges.
   adminUninstallPrompt: Uninstalling the Clash Verge service requires administrator privileges.

@@ -29,6 +29,30 @@ notifications:
   appQuit:
     title: 即將退出
     body: Clash Verge 即將退出。
+  healthAlert:
+    systemProxyLost:
+      title: 系統代理已中斷
+      body: 系統代理被關閉或被其他軟體改掉了，流量可能正在直連。
+    systemProxyBack:
+      title: 系統代理已恢復
+      body: 系統代理重新指向了 Clash。
+    tunLost:
+      title: TUN 已中斷
+      body: TUN 虛擬網卡不見了，流量可能正在直連。
+    tunBack:
+      title: TUN 已恢復
+      body: TUN 虛擬網卡重新就緒。
+    coreLost:
+      title: 核心無法使用
+      body: 核心意外結束且沒有恢復，代理已失效。開啟 Clash Verge 查看原因。
+    coreUnreachable:
+      body: 與核心的連線中斷，或服務被其他程式接管，代理可能已失效。開啟 Clash Verge 查看原因。
+    coreBack:
+      title: 核心已恢復
+      body: 核心重新執行了。
+    coreRestarted:
+      title: 核心曾當機
+      body: 核心意外結束，服務已自動將它重新啟動。
 service:
   adminInstallPrompt: 安裝 Clash Verge 服務需要管理員權限
   adminUninstallPrompt: 解除安裝 Clash Verge 服務需要管理員權限

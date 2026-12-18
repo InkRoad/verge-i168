@@ -303,6 +303,11 @@ impl Sysopt {
         drained
     }
 
+    /// The proxy last written to the OS, or `None` while a write is in progress.
+    pub(super) fn applied_target(&self) -> Option<(Sysproxy, Autoproxy)> {
+        self.proxy_state_lock.try_lock().ok().map(|state| state.clone())
+    }
+
     /// Stop the guard before handing OS proxy ownership elsewhere.
     pub(super) async fn stop_proxy_guard(&self) -> bool {
         let guard = self.guard.lock().await;

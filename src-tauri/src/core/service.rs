@@ -1513,7 +1513,7 @@ fn start_owner_monitor() {
 async fn monitor_owner(generation: u64, mut updates: watch::Receiver<Option<u64>>) {
     logging!(debug, Type::Service, "owner monitor started (generation {generation})");
     let mut watch = OwnerWatch::new();
-    let mut core_restarts = None;
+    let mut core_restarts = CoreRestarts::default();
     loop {
         let (step, status) = tokio::select! {
             biased;
@@ -1542,7 +1542,7 @@ async fn monitor_owner(generation: u64, mut updates: watch::Receiver<Option<u64>
 async fn probe_owner(
     generation: u64,
     watch: &mut OwnerWatch,
-    core_restarts: &mut Option<u32>,
+    core_restarts: &mut CoreRestarts,
 ) -> (OwnerStep, Option<ServiceStatusSnapshot>) {
     let (sample, status) = read_owner_sample().await;
     if let Some(status) = &status {
@@ -1564,9 +1564,38 @@ async fn probe_owner(
     (step, status)
 }
 
+/// Watchdog restarts seen in this monitor, announced once the restarted core is serving.
+#[derive(Debug, Default)]
+struct CoreRestarts {
+    /// The first sample is only a baseline: earlier restarts cannot be told apart from older ones.
+    seen: Option<u32>,
+    unannounced: bool,
+}
+
+impl CoreRestarts {
+    /// Records a sample and returns whether a restart is to be announced now.
+    ///
+    /// A restart is news only once the new core serves; while it recovers or fails, the owner
+    /// watch decides, and may report it stopped instead.
+    const fn observe(&mut self, restart_count: u32, serving: bool) -> bool {
+        if let Some(seen) = self.seen
+            && restart_count > seen
+        {
+            self.unannounced = true;
+        }
+        self.seen = Some(restart_count);
+        if self.unannounced && serving {
+            self.unannounced = false;
+            true
+        } else {
+            false
+        }
+    }
+}
+
 /// The Service logs its watchdog restarts where the app cannot read them.
-fn log_core_restarts(seen: &mut Option<u32>, status: &ServiceStatusSnapshot) {
-    if seen.is_some_and(|seen| status.restart_count > seen) {
+fn log_core_restarts(restarts: &mut CoreRestarts, status: &ServiceStatusSnapshot) {
+    if restarts.seen.is_some_and(|seen| status.restart_count > seen) {
         logging!(
             warn,
             Type::Service,
@@ -1575,9 +1604,14 @@ fn log_core_restarts(seen: &mut Option<u32>, status: &ServiceStatusSnapshot) {
             status.last_core_exit_reason.as_deref().unwrap_or("unknown")
         );
     }
-    *seen = Some(status.restart_count);
+    let serving = matches!(
+        status.service_state,
+        clash_verge_service_ipc::ServiceLifecycleState::Running
+    ) && status.core_pid.is_some();
+    if restarts.observe(status.restart_count, serving) {
+        crate::core::health_alert::core_restarted();
+    }
 }
-
 fn report_service_core_stopped(status: &ServiceStatusSnapshot) {
     let detail = format!(
         "service state {:?}, {} restarts, last exit: {}",
@@ -1676,6 +1710,12 @@ async fn recover_after_owner_loss(
         return;
     }
     recover_after_owner_loss_while_locked(reason).await;
+    // Every path here lost a Core the app was running; an intentional stop never reaches it.
+    crate::core::health_alert::core_exited(if matches!(reason, OwnerRecoveryReason::SameOwnerFailure) {
+        crate::core::health_alert::CoreLoss::Crashed
+    } else {
+        crate::core::health_alert::CoreLoss::Unreachable
+    });
     // Still under the lifecycle lock, so a later start is the one that clears it.
     if let (OwnerRecoveryReason::SameOwnerFailure, Some(status)) = (reason, status) {
         report_service_core_stopped(status);
@@ -1972,7 +2012,7 @@ pub static SERVICE_MANAGER: ServiceManager = ServiceManager;
 #[allow(clippy::expect_used, clippy::panic, reason = "tests assert by panicking")]
 mod tests {
     use super::{
-        ServiceHealth, ServiceStatus, capture_generation_before, claim_owner_recovery_generation,
+        CoreRestarts, ServiceHealth, ServiceStatus, capture_generation_before, claim_owner_recovery_generation,
         generate_service_session_token, mark_service_unavailable_after_owner_loss, owner_recovery_policy,
         session_matches_status,
     };
@@ -1993,6 +2033,17 @@ mod tests {
 
     async fn status_of_settled(store: &RunStateStore<FakeEnv>) -> ServiceStatus {
         ServiceStatus::from_run_state(&store.settled().await)
+    }
+
+    #[test]
+    fn a_restart_is_announced_once_its_core_serves() {
+        let mut restarts = CoreRestarts::default();
+        assert!(!restarts.observe(3, true), "the first sample is a baseline");
+        assert!(!restarts.observe(4, false), "recovering, not serving yet");
+        assert!(!restarts.observe(4, false), "still recovering or fatal");
+        assert!(restarts.observe(4, true), "announced when the new core serves");
+        assert!(!restarts.observe(4, true), "and only once");
+        assert!(restarts.observe(5, true), "a later restart is new");
     }
 
     #[test]

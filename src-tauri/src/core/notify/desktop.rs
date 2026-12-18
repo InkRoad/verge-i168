@@ -1,6 +1,7 @@
 use std::borrow::Cow;
 
 use crate::{core::handle, utils::window_manager::WindowState};
+use clash_verge_health_alert::Problem;
 use clash_verge_i18n;
 use tauri_plugin_notification::NotificationExt as _;
 
@@ -18,6 +19,45 @@ pub enum NotificationEvent<'a> {
     LightweightModeEntered,
     ProfilesReactivated,
     AppQuit,
+    /// A proxy path failed, or came back, without the user turning it off.
+    HealthAlert {
+        problem: Problem,
+        recovered: bool,
+    },
+    /// The service's watchdog restarted a core that had exited.
+    CoreRestarted,
+    /// The app lost its core without knowing that it crashed.
+    CoreUnreachable,
+}
+
+/// The notification keys for a failed or recovered proxy path; the failure title also labels the tray.
+pub const fn health_alert_keys(problem: Problem, recovered: bool) -> (&'static str, &'static str) {
+    match (problem, recovered) {
+        (Problem::SystemProxy, false) => (
+            "notifications.healthAlert.systemProxyLost.title",
+            "notifications.healthAlert.systemProxyLost.body",
+        ),
+        (Problem::SystemProxy, true) => (
+            "notifications.healthAlert.systemProxyBack.title",
+            "notifications.healthAlert.systemProxyBack.body",
+        ),
+        (Problem::Tun, false) => (
+            "notifications.healthAlert.tunLost.title",
+            "notifications.healthAlert.tunLost.body",
+        ),
+        (Problem::Tun, true) => (
+            "notifications.healthAlert.tunBack.title",
+            "notifications.healthAlert.tunBack.body",
+        ),
+        (Problem::Core, false) => (
+            "notifications.healthAlert.coreLost.title",
+            "notifications.healthAlert.coreLost.body",
+        ),
+        (Problem::Core, true) => (
+            "notifications.healthAlert.coreBack.title",
+            "notifications.healthAlert.coreBack.body",
+        ),
+    }
 }
 
 /// Whether no app window can currently show the failure.
@@ -94,6 +134,20 @@ pub async fn notify_event<'a>(event: NotificationEvent<'a>) {
         NotificationEvent::AppQuit => {
             let title = clash_verge_i18n::t!("notifications.appQuit.title");
             let body = clash_verge_i18n::t!("notifications.appQuit.body");
+            notify(title, body);
+        }
+        NotificationEvent::HealthAlert { problem, recovered } => {
+            let (title, body) = health_alert_keys(problem, recovered);
+            notify(clash_verge_i18n::t!(title), clash_verge_i18n::t!(body));
+        }
+        NotificationEvent::CoreUnreachable => {
+            let title = clash_verge_i18n::t!("notifications.healthAlert.coreLost.title");
+            let body = clash_verge_i18n::t!("notifications.healthAlert.coreUnreachable.body");
+            notify(title, body);
+        }
+        NotificationEvent::CoreRestarted => {
+            let title = clash_verge_i18n::t!("notifications.healthAlert.coreRestarted.title");
+            let body = clash_verge_i18n::t!("notifications.healthAlert.coreRestarted.body");
             notify(title, body);
         }
     }

@@ -29,6 +29,30 @@ notifications:
   appQuit:
     title: 即将退出
     body: Clash Verge 即将退出。
+  healthAlert:
+    systemProxyLost:
+      title: 系统代理已断开
+      body: 系统代理被关闭或被其他软件改掉了，流量可能正在直连。
+    systemProxyBack:
+      title: 系统代理已恢复
+      body: 系统代理重新指向了 Clash。
+    tunLost:
+      title: TUN 已断开
+      body: TUN 虚拟网卡不在了，流量可能正在直连。
+    tunBack:
+      title: TUN 已恢复
+      body: TUN 虚拟网卡重新就绪。
+    coreLost:
+      title: 内核不可用
+      body: 内核意外退出且没有恢复，代理已失效。打开 Clash Verge 查看原因。
+    coreUnreachable:
+      body: 与内核的连接丢失，或服务被其他程序接管，代理可能已失效。打开 Clash Verge 查看原因。
+    coreBack:
+      title: 内核已恢复
+      body: 内核重新运行了。
+    coreRestarted:
+      title: 内核崩溃过
+      body: 内核意外退出，服务已自动把它重启。
 service:
   adminInstallPrompt: 安装 Clash Verge 服务需要管理员权限
   adminUninstallPrompt: 卸载 Clash Verge 服务需要管理员权限
