@@ -9,6 +9,9 @@ type Args = Record<string, unknown>
 function installBrowserMock() {
   const NODES = ['HK 01', 'JP 01', 'SG 01', 'US 01']
   const NOW = Date.now()
+  // Set in an untracked .env.development.local, so no artwork lands in the repository.
+  const PREVIEW_BACKGROUND: string | undefined =
+    import.meta.env.VITE_PREVIEW_BACKGROUND || undefined
 
   const capabilities = {
     udp: true,
@@ -197,6 +200,9 @@ function installBrowserMock() {
       auto_check_update: true,
       proxy_layout_column: 6,
       app_log_level: 'warn',
+      theme_setting: PREVIEW_BACKGROUND
+        ? { background_image: PREVIEW_BACKGROUND }
+        : null,
     } as Args,
   }
 
@@ -350,10 +356,18 @@ function installBrowserMock() {
       snapshotSource = path as string | null
       return null
     },
-    'plugin:dialog|open': ({ options }) =>
-      (options as { directory?: boolean }).directory
-        ? 'D:\\Demo\\profiles'
-        : 'D:\\Demo\\profiles\\snapshot.yaml',
+    'plugin:dialog|open': ({ options }) => {
+      const { directory, filters } = options as {
+        directory?: boolean
+        filters?: { extensions: string[] }[]
+      }
+      if (directory) return 'D:\\Demo\\profiles'
+      // Without an asset protocol the preview can only show a background served over HTTP.
+      if (filters?.some((filter) => filter.extensions.includes('png'))) {
+        return PREVIEW_BACKGROUND ?? null
+      }
+      return 'D:\\Demo\\profiles\\snapshot.yaml'
+    },
     get_next_update_time: () => null,
     get_clash_logs: () => LOG_LINES,
     get_runtime_logs: () => ({}),

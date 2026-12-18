@@ -857,12 +857,16 @@ export interface TranslationResources {
           }
           theme: {
             actions: {
+              chooseImage: string
+              clearImage: string
               editCss: string
             }
             dialogs: {
               editCssTitle: string
             }
             fields: {
+              backgroundDim: string
+              backgroundImage: string
               cssInjection: string
               errorColor: string
               fontFamily: string
@@ -872,6 +876,7 @@ export interface TranslationResources {
               secondaryColor: string
               secondaryText: string
               successColor: string
+              surfaceOpacity: string
               warningColor: string
             }
             title: string

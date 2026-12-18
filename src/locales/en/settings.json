@@ -219,10 +219,15 @@
           "errorColor": "Error Color",
           "successColor": "Success Color",
           "fontFamily": "Font Family",
-          "cssInjection": "CSS Injection"
+          "cssInjection": "CSS Injection",
+          "backgroundImage": "Background image",
+          "backgroundDim": "Background dimming",
+          "surfaceOpacity": "Card opacity"
         },
         "actions": {
-          "editCss": "Edit CSS"
+          "editCss": "Edit CSS",
+          "chooseImage": "Choose image",
+          "clearImage": "Remove background image"
         },
         "dialogs": {
           "editCssTitle": "Edit CSS"

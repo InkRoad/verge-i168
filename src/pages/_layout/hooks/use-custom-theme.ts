@@ -1,4 +1,5 @@
 import { alpha, createTheme, Theme as MuiTheme, Shadows } from '@mui/material'
+import { convertFileSrc } from '@tauri-apps/api/core'
 import {
   getCurrentWebviewWindow,
   WebviewWindow,
@@ -63,6 +64,15 @@ ${css}
   return scopedBlock
 }
 
+export const DEFAULT_BACKGROUND_DIM = 0.2
+export const DEFAULT_SURFACE_OPACITY = 0.62
+
+// The browser preview has no asset protocol, so it is given a web URL instead of a path.
+const toImageUrl = (source: string) =>
+  /^(https?|data):/i.test(source) ? source : convertFileSrc(source)
+
+const clampUnit = (value: number) => Math.min(1, Math.max(0, value))
+
 /**
  * custom theme
  */
@@ -72,7 +82,8 @@ export const useCustomTheme = () => {
   const { theme_mode, theme_setting } = verge ?? {}
   const mode = useThemeMode()
   const setMode = useSetThemeMode()
-  const userBackgroundImage = theme_setting?.background_image || ''
+  const backgroundSource = theme_setting?.background_image
+  const userBackgroundImage = backgroundSource ? toImageUrl(backgroundSource) : ''
   const hasUserBackground = !!userBackgroundImage
 
   useEffect(() => {
@@ -239,14 +250,30 @@ export const useCustomTheme = () => {
         hasUserBackground ? `url('${userBackgroundImage}')` : 'none',
       )
       rootEle.style.setProperty(
-        '--background-blend-mode',
-        setting.background_blend_mode || 'normal',
+        '--background-dim',
+        String(clampUnit(setting.background_dim ?? DEFAULT_BACKGROUND_DIM)),
+      )
+      // Pages and cards let the background show through only while one is set.
+      const surfaceOpacity = hasUserBackground
+        ? clampUnit(setting.surface_opacity ?? DEFAULT_SURFACE_OPACITY)
+        : 1
+      const pageColor = mode === 'light' ? '#ffffff' : '#1e1f27'
+      const cardColor = mode === 'light' ? '#ffffff' : '#282a36'
+      rootEle.style.setProperty(
+        '--verge-page-bg',
+        hasUserBackground ? 'transparent' : pageColor,
       )
       rootEle.style.setProperty(
-        '--background-opacity',
-        setting.background_opacity !== undefined
-          ? String(setting.background_opacity)
-          : '1',
+        '--verge-section-bg',
+        hasUserBackground
+          ? 'transparent'
+          : mode === 'light'
+            ? backgroundColor
+            : pageColor,
+      )
+      rootEle.style.setProperty(
+        '--verge-card-bg',
+        alpha(cardColor, surfaceOpacity),
       )
       rootEle.setAttribute('data-css-injection-root', 'true')
     }
@@ -283,18 +310,32 @@ export const useCustomTheme = () => {
         body {
           font-family: ${dt.font_family};
           background-color: var(--background-color);
-          ${
-            hasUserBackground
-              ? `
-            background-image: var(--user-background-image);
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
-            background-blend-mode: var(--background-blend-mode);
-            opacity: var(--background-opacity);
-          `
-              : ''
-          }
+        }
+        ${
+          hasUserBackground
+            ? `
+        body::before,
+        body::after {
+          content: '';
+          position: fixed;
+          inset: 0;
+          z-index: -1;
+          pointer-events: none;
+        }
+        body::before {
+          background: var(--user-background-image) center / cover no-repeat;
+        }
+        body::after {
+          background-color: ${mode === 'light' ? 'rgba(255, 255, 255, var(--background-dim))' : 'rgba(0, 0, 0, var(--background-dim))'};
+        }
+        .layout {
+          background-color: transparent !important;
+        }
+        .layout-content__left {
+          background-color: var(--verge-card-bg);
+        }
+      `
+            : ''
         }
 
         /* 修复可能的白色边框 */

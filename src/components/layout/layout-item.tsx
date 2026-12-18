@@ -11,6 +11,8 @@ import { useMatch, useNavigate, useResolvedPath } from 'react-router'
 import type { SortableItemRenderProps } from '@/components/base/sortable-item'
 import { useVerge } from '@/hooks/use-verge'
 
+const HAN_ONLY = /^\p{Script=Han}+$/u
+
 interface Props {
   to: string
   children: string
@@ -49,7 +51,10 @@ export const LayoutItem = (props: Props) => {
             cursor: 'pointer',
             '& .MuiListItemText-primary': {
               color: 'text.primary',
-              fontWeight: '700',
+              fontSize: 15,
+              fontWeight: 500,
+              // Only two-character Chinese labels have room to breathe; Latin ones would hit the icon.
+              letterSpacing: HAN_ONLY.test(children) ? '0.12em' : undefined,
             },
           },
           expandedColorful && {

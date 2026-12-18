@@ -380,6 +380,12 @@ export type IVergeTheme_Deserialize = {
   success_color?: string | null
   font_family?: string | null
   css_injection?: string | null
+  /**  Absolute path of a local image drawn behind the window. */
+  background_image?: string | null
+  /**  Black overlay strength over the background image, 0 to 1. */
+  background_dim?: number | null
+  /**  Opacity of pages and cards while a background image is set, 0 to 1. */
+  surface_opacity?: number | null
 }
 
 export type IVergeTheme_Serialize = {
@@ -393,6 +399,12 @@ export type IVergeTheme_Serialize = {
   success_color: string | null
   font_family: string | null
   css_injection: string | null
+  /**  Absolute path of a local image drawn behind the window. */
+  background_image: string | null
+  /**  Black overlay strength over the background image, 0 to 1. */
+  background_dim: number | null
+  /**  Opacity of pages and cards while a background image is set, 0 to 1. */
+  surface_opacity: number | null
 }
 
 /**  ### `verge.yaml` schema */

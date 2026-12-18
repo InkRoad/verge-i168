@@ -1,13 +1,17 @@
-import { EditRounded } from '@mui/icons-material'
+import { ClearRounded, EditRounded, ImageOutlined } from '@mui/icons-material'
 import {
   Button,
+  IconButton,
   List,
   ListItem,
   ListItemText,
+  Slider,
   styled,
   TextField,
+  Typography,
   useTheme,
 } from '@mui/material'
+import { open as openFileDialog } from '@tauri-apps/plugin-dialog'
 import { useLockFn } from 'ahooks'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -15,6 +19,10 @@ import { useTranslation } from 'react-i18next'
 import { BaseDialog, DialogRef } from '@/components/base'
 import { EditorViewer } from '@/components/profile/editor-viewer'
 import { useVerge } from '@/hooks/use-verge'
+import {
+  DEFAULT_BACKGROUND_DIM,
+  DEFAULT_SURFACE_OPACITY,
+} from '@/pages/_layout/hooks/use-custom-theme'
 import { defaultDarkTheme, defaultTheme } from '@/pages/_theme'
 import { showNotice } from '@/services/notice-service'
 
@@ -115,6 +123,49 @@ export function ThemeViewer(props: { ref?: React.Ref<DialogRef> }) {
     setEditorOpen(true)
   }
 
+  const chooseBackground = useLockFn(async () => {
+    const selected = await openFileDialog({
+      multiple: false,
+      directory: false,
+      filters: [
+        {
+          name: t('settings.components.verge.theme.fields.backgroundImage'),
+          extensions: ['png', 'jpg', 'jpeg', 'webp', 'gif', 'bmp'],
+        },
+      ],
+    })
+    if (typeof selected === 'string') {
+      setTheme((t) => ({ ...t, background_image: selected }))
+    }
+  })
+
+  const backgroundName = theme.background_image?.split(/[\\/]/).pop()
+
+  const renderSlider = (
+    labelKey: string,
+    key: 'background_dim' | 'surface_opacity',
+    fallback: number,
+    min: number,
+    max: number,
+  ) => (
+    <Item key={key} data-setting-target={labelKey}>
+      <ListItemText primary={t(labelKey)} />
+      <Slider
+        size="small"
+        value={theme[key] ?? fallback}
+        min={min}
+        max={max}
+        step={0.05}
+        valueLabelDisplay="auto"
+        valueLabelFormat={(value) => `${Math.round(value * 100)}%`}
+        onChange={(_, value) =>
+          setTheme((t) => ({ ...t, [key]: value as number }))
+        }
+        sx={{ width: 135, mr: 1 }}
+      />
+    </Item>
+  )
+
   const handleSaveCss = useLockFn(async () => {
     const prevTheme = themeRef.current || {}
     setTheme({ ...prevTheme, css_injection: cssEditorValue })
@@ -164,6 +215,59 @@ export function ThemeViewer(props: { ref?: React.Ref<DialogRef> }) {
             onKeyDown={(e) => e.key === 'Enter' && onSave()}
           />
         </Item>
+        <Item data-setting-target="settings.components.verge.theme.fields.backgroundImage">
+          <ListItemText
+            primary={t('settings.components.verge.theme.fields.backgroundImage')}
+            secondary={
+              backgroundName ? (
+                <Typography
+                  component="span"
+                  variant="caption"
+                  title={theme.background_image ?? undefined}
+                  noWrap
+                  sx={{ display: 'block', maxWidth: 150 }}
+                >
+                  {backgroundName}
+                </Typography>
+              ) : undefined
+            }
+          />
+          {backgroundName && (
+            <IconButton
+              size="small"
+              aria-label={t('settings.components.verge.theme.actions.clearImage')}
+              title={t('settings.components.verge.theme.actions.clearImage')}
+              onClick={() =>
+                setTheme((t) => ({ ...t, background_image: null }))
+              }
+            >
+              <ClearRounded fontSize="small" />
+            </IconButton>
+          )}
+          <Button
+            startIcon={<ImageOutlined />}
+            variant="outlined"
+            onClick={chooseBackground}
+          >
+            {t('settings.components.verge.theme.actions.chooseImage')}
+          </Button>
+        </Item>
+        {backgroundName &&
+          renderSlider(
+            'settings.components.verge.theme.fields.backgroundDim',
+            'background_dim',
+            DEFAULT_BACKGROUND_DIM,
+            0,
+            0.8,
+          )}
+        {backgroundName &&
+          renderSlider(
+            'settings.components.verge.theme.fields.surfaceOpacity',
+            'surface_opacity',
+            DEFAULT_SURFACE_OPACITY,
+            0.2,
+            1,
+          )}
         <Item data-setting-target="settings.components.verge.theme.fields.cssInjection">
           <ListItemText
             primary={t('settings.components.verge.theme.fields.cssInjection')}

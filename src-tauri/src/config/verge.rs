@@ -229,6 +229,12 @@ pub struct IVergeTheme {
     pub success_color: Option<String>,
     pub font_family: Option<String>,
     pub css_injection: Option<String>,
+    /// Absolute path of a local image drawn behind the window.
+    pub background_image: Option<String>,
+    /// Black overlay strength over the background image, 0 to 1.
+    pub background_dim: Option<f64>,
+    /// Opacity of pages and cards while a background image is set, 0 to 1.
+    pub surface_opacity: Option<f64>,
 }
 
 impl IVerge {
