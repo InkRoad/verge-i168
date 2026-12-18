@@ -1,3 +1,5 @@
+// Must stay first: later imports touch Tauri internals while evaluating.
+import './dev/tauri-mock'
 import './assets/styles/index.scss'
 
 import { ResizeObserver } from '@juggle/resize-observer'
