@@ -8,7 +8,8 @@
     "cards": {
       "trafficStats": "流量统计",
       "networkSettings": "网络设置",
-      "proxyMode": "代理模式"
+      "proxyMode": "代理模式",
+      "proxyTraffic": "代理流量"
     },
     "settings": {
       "cards": {
@@ -20,7 +21,8 @@
         "tests": "网站测试卡",
         "ip": "IP 信息卡",
         "clashInfo": "Clash 信息卡",
-        "systemInfo": "系统信息卡"
+        "systemInfo": "系统信息卡",
+        "proxyTraffic": "代理流量卡"
       },
       "title": "首页设置"
     },
@@ -154,6 +156,19 @@
         "global": "所有流量均通过代理服务器，适用于需要全局科学上网的场景",
         "direct": "所有流量不经过代理节点，但经过 Clash 内核转发连接目标服务器，适用于需要通过内核进行分流的特定场景"
       }
+    },
+    "proxyTraffic": {
+      "today": "今日",
+      "month": "本月",
+      "total": "累计",
+      "reset": "清零",
+      "resetTitle": "清零代理流量统计？",
+      "resetMessage": "全部按天记录都会删除，无法恢复。",
+      "unavailable": "统计文件无法读取：本次计数不会保存，清零已停用。",
+      "calendar": "流量日历",
+      "pickEnd": "再点一个更晚的日期作为结束（至少两天）",
+      "rangeTotal": "{{start}} – {{end}} 共 {{total}}",
+      "pickStart": "点选两个日期，查询这段时间的流量"
     }
   }
 }

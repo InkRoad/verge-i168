@@ -11,6 +11,7 @@ pub mod network_watch;
 pub mod notify;
 pub(crate) mod owner_identity;
 pub mod proxy_control;
+pub mod proxy_traffic;
 pub mod runstate;
 pub mod service;
 pub mod sysopt;

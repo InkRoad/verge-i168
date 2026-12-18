@@ -1108,6 +1108,7 @@ dependencies = [
  "clash-verge-media-unlock",
  "clash-verge-profile",
  "clash-verge-profile-script",
+ "clash-verge-proxy-traffic",
  "clash-verge-proxy-view",
  "clash-verge-runtime-bundle",
  "clash-verge-signal",
@@ -1277,6 +1278,16 @@ dependencies = [
  "serde_yaml_ng",
  "tokio",
  "tristr",
+]
+
+[[package]]
+name = "clash-verge-proxy-traffic"
+version = "0.1.0"
+dependencies = [
+ "chrono",
+ "serde",
+ "serde_json",
+ "specta",
 ]
 
 [[package]]

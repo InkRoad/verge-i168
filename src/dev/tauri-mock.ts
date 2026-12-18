@@ -184,6 +184,7 @@ function installBrowserMock() {
     mode: 'rule',
     upTotal: 0,
     downTotal: 0,
+    trafficReset: false,
     verge: {
       language: 'zh',
       theme_mode: 'system',
@@ -223,6 +224,35 @@ function installBrowserMock() {
     state.upTotal += up
     state.downTotal += down
     return { up, down, upTotal: state.upTotal, downTotal: state.downTotal }
+  }
+
+  const MOCK_HISTORY_DAYS = 40
+  const localDate = (date: Date) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
+  const mockTrafficToday = () => ({
+    upload: Math.round(state.upTotal / 10),
+    download: Math.round(state.downTotal / 3),
+  })
+  const mockTrafficDaily = () => {
+    const days = []
+    if (!state.trafficReset) {
+      for (let back = MOCK_HISTORY_DAYS; back >= 1; back--) {
+        const date = new Date(NOW - back * 86400_000)
+        // Some idle days, the rest between 0.2 and 3.4 GB.
+        if (back % 9 === 5) continue
+        const download = (((back * 37) % 17) + 1) * 200 * 1024 ** 2
+        days.push({
+          date: localDate(date),
+          upload: Math.round(download / 14),
+          download,
+        })
+      }
+    }
+    const today = mockTrafficToday()
+    if (today.upload + today.download > 0) {
+      days.push({ date: localDate(new Date()), ...today })
+    }
+    return days
   }
 
   const LOG_LINES = HOSTS.map(
@@ -313,6 +343,24 @@ function installBrowserMock() {
     list_local_backup: () => [],
     list_webdav_backup: () => [],
     test_delay: () => 120,
+    get_proxy_traffic: () => {
+      const today = mockTrafficToday()
+      const total = mockTrafficDaily().reduce(
+        (sum, day) => ({
+          upload: sum.upload + day.upload,
+          download: sum.download + day.download,
+        }),
+        { upload: 0, download: 0 },
+      )
+      return { today, total, persisted: true }
+    },
+    get_proxy_traffic_daily: () => mockTrafficDaily(),
+    reset_proxy_traffic: () => {
+      state.trafficReset = true
+      state.upTotal = 0
+      state.downTotal = 0
+      return null
+    },
     'plugin:app|version': () => '2.6.0',
     'plugin:app|name': () => 'Clash Verge',
     'plugin:window|is_visible': () => true,

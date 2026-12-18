@@ -28,6 +28,9 @@ export type {
   ListenerTransport,
   ListenerProbe,
   UnlockItem,
+  DailyProxyTraffic,
+  ProxyTrafficSummary,
+  TrafficBytes,
 } from './bindings'
 
 export async function copyClashEnv() {
@@ -171,6 +174,18 @@ export async function getProxyView(): Promise<ProxyViewV1> {
     throw new Error('Unsupported proxy view schema: ' + view.schemaVersion)
   }
   return view
+}
+
+export async function getProxyTraffic() {
+  return commands.getProxyTraffic()
+}
+
+export async function getProxyTrafficDaily() {
+  return commands.getProxyTrafficDaily()
+}
+
+export async function resetProxyTraffic() {
+  return commands.resetProxyTraffic()
 }
 
 // getClashLogs matches both patterns against every log line.

@@ -81,6 +81,7 @@ async fn resolve_setup() {
     });
 
     init_silent_updater();
+    crate::core::proxy_traffic::start();
 
     let _ = futures::join!(
         core_init,

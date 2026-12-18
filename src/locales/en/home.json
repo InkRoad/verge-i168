@@ -8,7 +8,8 @@
     "cards": {
       "trafficStats": "Traffic Stats",
       "networkSettings": "Network Settings",
-      "proxyMode": "Proxy Mode"
+      "proxyMode": "Proxy Mode",
+      "proxyTraffic": "Proxy Traffic"
     },
     "settings": {
       "cards": {
@@ -20,7 +21,8 @@
         "tests": "Website Tests Card",
         "ip": "IP Information Card",
         "clashInfo": "Clash Info Cards",
-        "systemInfo": "System Info Cards"
+        "systemInfo": "System Info Cards",
+        "proxyTraffic": "Proxy Traffic Card"
       },
       "title": "Home Settings"
     },
@@ -154,6 +156,19 @@
         "global": "Forward all network requests through the selected proxy.",
         "direct": "Bypass the proxy and connect to the internet directly."
       }
+    },
+    "proxyTraffic": {
+      "today": "Today",
+      "month": "This month",
+      "total": "Total",
+      "reset": "Reset",
+      "resetTitle": "Reset proxy traffic?",
+      "resetMessage": "All daily records will be deleted. This cannot be undone.",
+      "unavailable": "The saved totals could not be read. Counting continues but is not saved, and reset is disabled.",
+      "calendar": "Traffic Calendar",
+      "pickEnd": "Click a later day to end the range (two days at least)",
+      "rangeTotal": "{{start}} – {{end}}: {{total}}",
+      "pickStart": "Click two days to see the traffic between them"
     }
   }
 }

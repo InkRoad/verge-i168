@@ -31,6 +31,7 @@ import { CurrentProxyCard } from '@/components/home/current-proxy-card'
 import { EnhancedCard } from '@/components/home/enhanced-card'
 import { EnhancedTrafficStats } from '@/components/home/enhanced-traffic-stats'
 import { HomeProfileCard } from '@/components/home/home-profile-card'
+import { ProxyTrafficCard } from '@/components/home/proxy-traffic-card'
 import { ProxyTunCard } from '@/components/home/proxy-tun-card'
 import { useProfiles } from '@/hooks/use-profiles'
 import { useVerge } from '@/hooks/use-verge'
@@ -77,6 +78,7 @@ interface HomeCardsSettings {
   proxy: boolean
   network: boolean
   mode: boolean
+  proxyTraffic: boolean
   traffic: boolean
   info: boolean
   clashinfo: boolean
@@ -92,6 +94,7 @@ const DEFAULT_HOME_CARDS: HomeCardsSettings = {
   proxy: true,
   network: true,
   mode: true,
+  proxyTraffic: true,
   traffic: true,
   clashinfo: true,
   systeminfo: true,
@@ -176,6 +179,15 @@ const HomeSettingsDialog = ({
           <FormControlLabel
             control={
               <Checkbox
+                checked={cards.proxyTraffic || false}
+                onChange={() => handleToggle('proxyTraffic')}
+              />
+            }
+            label={t('home.page.settings.cards.proxyTraffic')}
+          />
+          <FormControlLabel
+            control={
+              <Checkbox
                 checked={cards.traffic || false}
                 onChange={() => handleToggle('traffic')}
               />
@@ -239,8 +251,12 @@ const HomePage = () => {
   const [settingsOpen, setSettingsOpen] = useState(false)
 
   // 卡片显示状态
-  const homeCards =
-    (verge?.home_cards as HomeCardsSettings | undefined) ?? DEFAULT_HOME_CARDS
+  // Saved layouts predate newer cards; those cards fall back to their defaults.
+  const savedCards = verge?.home_cards as HomeCardsSettings | undefined
+  const homeCards = useMemo<HomeCardsSettings>(
+    () => ({ ...DEFAULT_HOME_CARDS, ...savedCards }),
+    [savedCards],
+  )
 
   // 文档链接函数
   const toGithubDoc = useLockFn(() =>
@@ -276,6 +292,7 @@ const HomePage = () => {
       renderCard('proxy', <CurrentProxyCard />),
       renderCard('network', <NetworkSettingsCard />),
       renderCard('mode', <ClashModeEnhancedCard />),
+      renderCard('proxyTraffic', <ProxyTrafficCard />, 12),
     ],
     [current, mutateProfiles, renderCard],
   )

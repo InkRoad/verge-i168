@@ -134,6 +134,8 @@ pub(crate) async fn run_exit_cleanup_flow(stop_failed_notice: NoticeStatus) -> C
     handle::Handle::global().set_is_exiting();
 
     Config::apply_all_and_save_file().await;
+    // Sample while the core is still up; quit and restart both pass through here.
+    crate::core::proxy_traffic::flush().await;
 
     let cleanup_result = clean_async().await;
 
@@ -260,6 +262,9 @@ async fn clean_session_ending_best_effort() -> CleanupResult {
         Type::System,
         "Starting bounded session-ending best-effort cleanup"
     );
+    // Best effort only: runs alongside the cleanup so a slow disk never delays the core stop, and
+    // may not finish before the cleanup runtime shuts down.
+    tokio::spawn(crate::core::proxy_traffic::save());
 
     let result = run_session_ending_cleanup_transition(
         || async {

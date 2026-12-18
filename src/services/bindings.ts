@@ -184,6 +184,11 @@ export const commands = {
     }),
   checkMediaUnlockItem: (name: string) =>
     __TAURI_INVOKE<UnlockItem_Serialize>('check_media_unlock_item', { name }),
+  getProxyTraffic: () =>
+    __TAURI_INVOKE<ProxyTrafficSummary>('get_proxy_traffic'),
+  getProxyTrafficDaily: () =>
+    __TAURI_INVOKE<DailyProxyTraffic[]>('get_proxy_traffic_daily'),
+  resetProxyTraffic: () => __TAURI_INVOKE<null>('reset_proxy_traffic'),
 }
 
 /* Types */
@@ -249,6 +254,14 @@ export type CoreFailure =
 export type CoreUpgradeReport = {
   /**  False when the managed core was already at the latest version. */
   upgraded: boolean
+}
+
+/**  Proxied traffic of one local calendar day. */
+export type DailyProxyTraffic = {
+  /**  `YYYY-MM-DD`. */
+  date: string
+  upload: number
+  download: number
 }
 
 export type DelayHistory = {
@@ -974,6 +987,13 @@ export type ProxySubscriptionInfo = {
   expire: number
 }
 
+export type ProxyTrafficSummary = {
+  today: TrafficBytes
+  total: TrafficBytes
+  /**  False when the saved totals could not be loaded; counting then is not persisted. */
+  persisted: boolean
+}
+
 export type ProxyViewOrderSource = 'runtime' | 'fallback'
 
 export type ProxyViewProviderState = 'ready' | 'unavailable'
@@ -1088,6 +1108,11 @@ export type SystemProxy = {
 export type ToggleableProxyPort = {
   enabled: boolean
   port: number
+}
+
+export type TrafficBytes = {
+  upload: number
+  download: number
 }
 
 export type UnlockItem = UnlockItem_Serialize | UnlockItem_Deserialize

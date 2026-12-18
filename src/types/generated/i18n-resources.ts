@@ -146,6 +146,19 @@ export interface TranslationResources {
           }
           title: string
         }
+        proxyTraffic: {
+          calendar: string
+          month: string
+          pickEnd: string
+          pickStart: string
+          rangeTotal: string
+          reset: string
+          resetMessage: string
+          resetTitle: string
+          today: string
+          total: string
+          unavailable: string
+        }
         proxyTun: {
           status: {
             systemProxyDisabled: string
@@ -208,6 +221,7 @@ export interface TranslationResources {
         cards: {
           networkSettings: string
           proxyMode: string
+          proxyTraffic: string
           trafficStats: string
         }
         settings: {
@@ -218,6 +232,7 @@ export interface TranslationResources {
             network: string
             profile: string
             proxyMode: string
+            proxyTraffic: string
             systemInfo: string
             tests: string
             traffic: string
