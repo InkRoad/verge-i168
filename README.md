@@ -1,9 +1,3 @@
-<h1 align="center">
-  <img src="./src-tauri/icons/icon.png" alt="Verge I-168" width="128" />
-  <br>
-  Verge I-168
-</h1>
-
 <h3 align="center">
 基于 <a href="https://github.com/clash-verge-rev/clash-verge-rev">Clash Verge Rev</a> v2.6.0 的个人修改版
 </h3>
